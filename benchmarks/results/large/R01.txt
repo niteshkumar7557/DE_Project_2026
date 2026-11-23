@@ -1,0 +1,99 @@
+=== R01 run 1 ===
+Limit  (cost=184.20..184.22 rows=8 width=27) (actual time=2.543..2.544 rows=10.00 loops=1)
+  Buffers: shared hit=1260 read=145
+  ->  Sort  (cost=184.20..184.22 rows=8 width=27) (actual time=2.542..2.543 rows=10.00 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=1260 read=145
+        ->  GroupAggregate  (cost=1.29..184.08 rows=8 width=27) (actual time=0.186..2.522 rows=71.00 loops=1)
+              Group Key: t.track_id
+              Buffers: shared hit=1257 read=145
+              ->  Nested Loop  (cost=1.29..183.96 rows=8 width=19) (actual time=0.179..2.479 rows=85.00 loops=1)
+                    Join Filter: (ta.track_id = t.track_id)
+                    Buffers: shared hit=1257 read=145
+                    ->  Nested Loop  (cost=0.86..178.19 rows=8 width=8) (actual time=0.169..2.039 rows=85.00 loops=1)
+                          Buffers: shared hit=997 read=65
+                          ->  Index Only Scan using idx_track_artists_artist_track on track_artists ta  (cost=0.43..9.07 rows=37 width=4) (actual time=0.157..0.355 rows=352.00 loops=1)
+                                Index Cond: (artist_id = 33)
+                                Heap Fetches: 0
+                                Index Searches: 1
+                                Buffers: shared hit=3 read=2
+                          ->  Index Only Scan using idx_streams_track_started on streams s  (cost=0.43..4.56 rows=1 width=4) (actual time=0.004..0.005 rows=0.24 loops=352)
+                                Index Cond: ((track_id = ta.track_id) AND (started_at >= '2026-06-03 00:00:00+05:30'::timestamp with time zone))
+                                Heap Fetches: 0
+                                Index Searches: 352
+                                Buffers: shared hit=994 read=63
+                    ->  Index Scan using tracks_pkey on tracks t  (cost=0.43..0.71 rows=1 width=19) (actual time=0.005..0.005 rows=1.00 loops=85)
+                          Index Cond: (track_id = s.track_id)
+                          Index Searches: 85
+                          Buffers: shared hit=260 read=80
+Planning:
+  Buffers: shared hit=472
+Planning Time: 1.428 ms
+Execution Time: 2.575 ms
+=== R01 run 2 ===
+Limit  (cost=184.20..184.22 rows=8 width=27) (actual time=0.520..0.521 rows=10.00 loops=1)
+  Buffers: shared hit=1405
+  ->  Sort  (cost=184.20..184.22 rows=8 width=27) (actual time=0.520..0.520 rows=10.00 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=1405
+        ->  GroupAggregate  (cost=1.29..184.08 rows=8 width=27) (actual time=0.026..0.509 rows=71.00 loops=1)
+              Group Key: t.track_id
+              Buffers: shared hit=1402
+              ->  Nested Loop  (cost=1.29..183.96 rows=8 width=19) (actual time=0.020..0.497 rows=85.00 loops=1)
+                    Join Filter: (ta.track_id = t.track_id)
+                    Buffers: shared hit=1402
+                    ->  Nested Loop  (cost=0.86..178.19 rows=8 width=8) (actual time=0.014..0.352 rows=85.00 loops=1)
+                          Buffers: shared hit=1062
+                          ->  Index Only Scan using idx_track_artists_artist_track on track_artists ta  (cost=0.43..9.07 rows=37 width=4) (actual time=0.007..0.017 rows=352.00 loops=1)
+                                Index Cond: (artist_id = 33)
+                                Heap Fetches: 0
+                                Index Searches: 1
+                                Buffers: shared hit=5
+                          ->  Index Only Scan using idx_streams_track_started on streams s  (cost=0.43..4.56 rows=1 width=4) (actual time=0.001..0.001 rows=0.24 loops=352)
+                                Index Cond: ((track_id = ta.track_id) AND (started_at >= '2026-06-03 00:00:00+05:30'::timestamp with time zone))
+                                Heap Fetches: 0
+                                Index Searches: 352
+                                Buffers: shared hit=1057
+                    ->  Index Scan using tracks_pkey on tracks t  (cost=0.43..0.71 rows=1 width=19) (actual time=0.002..0.002 rows=1.00 loops=85)
+                          Index Cond: (track_id = s.track_id)
+                          Index Searches: 85
+                          Buffers: shared hit=340
+Planning:
+  Buffers: shared hit=472
+Planning Time: 0.771 ms
+Execution Time: 0.545 ms
+=== R01 run 3 ===
+Limit  (cost=184.20..184.22 rows=8 width=27) (actual time=0.538..0.539 rows=10.00 loops=1)
+  Buffers: shared hit=1405
+  ->  Sort  (cost=184.20..184.22 rows=8 width=27) (actual time=0.538..0.538 rows=10.00 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=1405
+        ->  GroupAggregate  (cost=1.29..184.08 rows=8 width=27) (actual time=0.027..0.527 rows=71.00 loops=1)
+              Group Key: t.track_id
+              Buffers: shared hit=1402
+              ->  Nested Loop  (cost=1.29..183.96 rows=8 width=19) (actual time=0.021..0.515 rows=85.00 loops=1)
+                    Join Filter: (ta.track_id = t.track_id)
+                    Buffers: shared hit=1402
+                    ->  Nested Loop  (cost=0.86..178.19 rows=8 width=8) (actual time=0.015..0.363 rows=85.00 loops=1)
+                          Buffers: shared hit=1062
+                          ->  Index Only Scan using idx_track_artists_artist_track on track_artists ta  (cost=0.43..9.07 rows=37 width=4) (actual time=0.007..0.017 rows=352.00 loops=1)
+                                Index Cond: (artist_id = 33)
+                                Heap Fetches: 0
+                                Index Searches: 1
+                                Buffers: shared hit=5
+                          ->  Index Only Scan using idx_streams_track_started on streams s  (cost=0.43..4.56 rows=1 width=4) (actual time=0.001..0.001 rows=0.24 loops=352)
+                                Index Cond: ((track_id = ta.track_id) AND (started_at >= '2026-06-03 00:00:00+05:30'::timestamp with time zone))
+                                Heap Fetches: 0
+                                Index Searches: 352
+                                Buffers: shared hit=1057
+                    ->  Index Scan using tracks_pkey on tracks t  (cost=0.43..0.71 rows=1 width=19) (actual time=0.002..0.002 rows=1.00 loops=85)
+                          Index Cond: (track_id = s.track_id)
+                          Index Searches: 85
+                          Buffers: shared hit=340
+Planning:
+  Buffers: shared hit=472
+Planning Time: 0.771 ms
+Execution Time: 0.563 ms

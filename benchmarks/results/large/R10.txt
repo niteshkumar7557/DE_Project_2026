@@ -1,0 +1,51 @@
+=== R10 run 1 ===
+GroupAggregate  (cost=43985.70..50213.04 rows=276771 width=18) (actual time=62.963..80.276 rows=180.00 loops=1)
+  Group Key: ((started_at)::date), platform
+  Buffers: shared hit=1974, temp read=690 written=693
+  ->  Sort  (cost=43985.70..44677.62 rows=276771 width=10) (actual time=62.763..70.670 rows=274725.00 loops=1)
+        Sort Key: ((started_at)::date), platform
+        Sort Method: external merge  Disk: 5520kB
+        Buffers: shared hit=1974, temp read=690 written=693
+        ->  Index Only Scan using idx_streams_started_at on streams  (cost=0.43..14235.91 rows=276771 width=10) (actual time=0.004..21.271 rows=274725.00 loops=1)
+              Index Cond: ((started_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone) AND (started_at < '2026-07-01 00:00:00+05:30'::timestamp with time zone))
+              Heap Fetches: 67
+              Index Searches: 1
+              Buffers: shared hit=1968
+Planning:
+  Buffers: shared hit=280
+Planning Time: 0.374 ms
+Execution Time: 81.507 ms
+=== R10 run 2 ===
+GroupAggregate  (cost=43985.70..50213.04 rows=276771 width=18) (actual time=63.279..80.017 rows=180.00 loops=1)
+  Group Key: ((started_at)::date), platform
+  Buffers: shared hit=1974, temp read=690 written=693
+  ->  Sort  (cost=43985.70..44677.62 rows=276771 width=10) (actual time=63.014..70.678 rows=274725.00 loops=1)
+        Sort Key: ((started_at)::date), platform
+        Sort Method: external merge  Disk: 5520kB
+        Buffers: shared hit=1974, temp read=690 written=693
+        ->  Index Only Scan using idx_streams_started_at on streams  (cost=0.43..14235.91 rows=276771 width=10) (actual time=0.004..21.654 rows=274725.00 loops=1)
+              Index Cond: ((started_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone) AND (started_at < '2026-07-01 00:00:00+05:30'::timestamp with time zone))
+              Heap Fetches: 67
+              Index Searches: 1
+              Buffers: shared hit=1968
+Planning:
+  Buffers: shared hit=280
+Planning Time: 0.474 ms
+Execution Time: 82.451 ms
+=== R10 run 3 ===
+GroupAggregate  (cost=43985.70..50213.04 rows=276771 width=18) (actual time=61.522..78.636 rows=180.00 loops=1)
+  Group Key: ((started_at)::date), platform
+  Buffers: shared hit=1974, temp read=690 written=693
+  ->  Sort  (cost=43985.70..44677.62 rows=276771 width=10) (actual time=61.326..69.127 rows=274725.00 loops=1)
+        Sort Key: ((started_at)::date), platform
+        Sort Method: external merge  Disk: 5520kB
+        Buffers: shared hit=1974, temp read=690 written=693
+        ->  Index Only Scan using idx_streams_started_at on streams  (cost=0.43..14235.91 rows=276771 width=10) (actual time=0.004..20.730 rows=274725.00 loops=1)
+              Index Cond: ((started_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone) AND (started_at < '2026-07-01 00:00:00+05:30'::timestamp with time zone))
+              Heap Fetches: 67
+              Index Searches: 1
+              Buffers: shared hit=1968
+Planning:
+  Buffers: shared hit=280
+Planning Time: 0.364 ms
+Execution Time: 79.991 ms

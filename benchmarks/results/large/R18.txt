@@ -1,0 +1,69 @@
+=== R18 run 1 ===
+Sort  (cost=79686.15..79686.17 rows=6 width=46) (actual time=144.329..145.332 rows=6.00 loops=1)
+  Sort Key: (count(*)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=60 read=4254 dirtied=1 written=1
+  ->  Finalize GroupAggregate  (cost=1000.46..79686.07 rows=6 width=46) (actual time=144.318..145.325 rows=6.00 loops=1)
+        Group Key: platform
+        Buffers: shared hit=57 read=4254 dirtied=1 written=1
+        ->  Gather Merge  (cost=1000.46..79685.83 rows=14 width=22) (actual time=144.248..145.313 rows=14.00 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              Buffers: shared hit=57 read=4254 dirtied=1 written=1
+              ->  Partial GroupAggregate  (cost=0.43..78684.19 rows=6 width=22) (actual time=41.996..109.319 rows=4.67 loops=3)
+                    Group Key: platform
+                    Buffers: shared hit=57 read=4254 dirtied=1 written=1
+                    ->  Parallel Index Only Scan using idx_streams_platform_offline on streams  (cost=0.43..63066.15 rows=2082398 width=7) (actual time=0.239..56.228 rows=1666666.67 loops=3)
+                          Heap Fetches: 70
+                          Index Searches: 1
+                          Buffers: shared hit=57 read=4254 dirtied=1 written=1
+Planning:
+  Buffers: shared hit=245
+Planning Time: 0.305 ms
+Execution Time: 145.368 ms
+=== R18 run 2 ===
+Sort  (cost=79686.15..79686.17 rows=6 width=46) (actual time=135.279..136.217 rows=6.00 loops=1)
+  Sort Key: (count(*)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=2195 read=2115
+  ->  Finalize GroupAggregate  (cost=1000.46..79686.07 rows=6 width=46) (actual time=135.269..136.211 rows=6.00 loops=1)
+        Group Key: platform
+        Buffers: shared hit=2192 read=2115
+        ->  Gather Merge  (cost=1000.46..79685.83 rows=14 width=22) (actual time=135.167..136.199 rows=14.00 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              Buffers: shared hit=2192 read=2115
+              ->  Partial GroupAggregate  (cost=0.43..78684.19 rows=6 width=22) (actual time=42.768..103.526 rows=4.67 loops=3)
+                    Group Key: platform
+                    Buffers: shared hit=2192 read=2115
+                    ->  Parallel Index Only Scan using idx_streams_platform_offline on streams  (cost=0.43..63066.15 rows=2082398 width=7) (actual time=0.071..48.982 rows=1666666.67 loops=3)
+                          Heap Fetches: 67
+                          Index Searches: 1
+                          Buffers: shared hit=2192 read=2115
+Planning:
+  Buffers: shared hit=245
+Planning Time: 0.322 ms
+Execution Time: 136.252 ms
+=== R18 run 3 ===
+Sort  (cost=79686.15..79686.17 rows=6 width=46) (actual time=130.113..131.051 rows=6.00 loops=1)
+  Sort Key: (count(*)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=4311
+  ->  Finalize GroupAggregate  (cost=1000.46..79686.07 rows=6 width=46) (actual time=130.103..131.044 rows=6.00 loops=1)
+        Group Key: platform
+        Buffers: shared hit=4308
+        ->  Gather Merge  (cost=1000.46..79685.83 rows=14 width=22) (actual time=130.009..131.030 rows=14.00 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              Buffers: shared hit=4308
+              ->  Partial GroupAggregate  (cost=0.43..78684.19 rows=6 width=22) (actual time=39.433..98.789 rows=4.67 loops=3)
+                    Group Key: platform
+                    Buffers: shared hit=4308
+                    ->  Parallel Index Only Scan using idx_streams_platform_offline on streams  (cost=0.43..63066.15 rows=2082398 width=7) (actual time=0.024..46.019 rows=1666666.67 loops=3)
+                          Heap Fetches: 67
+                          Index Searches: 1
+                          Buffers: shared hit=4308
+Planning:
+  Buffers: shared hit=245
+Planning Time: 0.307 ms
+Execution Time: 131.087 ms

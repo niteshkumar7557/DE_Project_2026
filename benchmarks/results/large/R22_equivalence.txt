@@ -1,0 +1,12 @@
+Faculty large dataset
+ previous_rows | revised_rows | previous_only | revised_only
+---------------+--------------+---------------+--------------
+         36000 |        36000 |             0 |            0
+(1 row)
+
+
+Seed dataset
+ previous_rows | revised_rows | previous_only | revised_only
+---------------+--------------+---------------+--------------
+          1800 |         1800 |             0 |            0
+(1 row)

@@ -1,0 +1,108 @@
+=== R14 run 1 ===
+Limit  (cost=71276.58..71276.70 rows=50 width=36) (actual time=88.177..90.569 rows=50.00 loops=1)
+  Buffers: shared hit=22 read=15446, temp read=1071 written=1074
+  ->  Sort  (cost=71276.58..71327.11 rows=20213 width=36) (actual time=88.176..90.567 rows=50.00 loops=1)
+        Sort Key: (count(DISTINCT pt.added_by_user_id)) DESC, (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 30kB
+        Buffers: shared hit=22 read=15446, temp read=1071 written=1074
+        ->  GroupAggregate  (cost=40334.05..70605.12 rows=20213 width=36) (actual time=61.567..89.057 rows=20123.00 loops=1)
+              Group Key: p.playlist_id
+              Buffers: shared hit=19 read=15446, temp read=1071 written=1074
+              ->  Gather Merge  (cost=40334.05..68583.81 rows=242557 width=24) (actual time=61.561..78.245 rows=241187.00 loops=1)
+                    Workers Planned: 2
+                    Workers Launched: 2
+                    Buffers: shared hit=19 read=15446, temp read=1071 written=1074
+                    ->  Sort  (cost=39334.03..39586.69 rows=101065 width=24) (actual time=59.870..62.707 rows=80395.67 loops=3)
+                          Sort Key: p.playlist_id, pt.added_by_user_id
+                          Sort Method: external merge  Disk: 2888kB
+                          Buffers: shared hit=19 read=15446, temp read=1071 written=1074
+                          Worker 0:  Sort Method: external merge  Disk: 2832kB
+                          Worker 1:  Sort Method: external merge  Disk: 2848kB
+                          ->  Parallel Hash Join  (cost=888.44..28857.54 rows=101065 width=24) (actual time=1.176..47.494 rows=80395.67 loops=3)
+                                Hash Cond: (pt.playlist_id = p.playlist_id)
+                                Buffers: shared hit=5 read=15446
+                                ->  Parallel Seq Scan on playlist_tracks pt  (cost=0.00..25344.03 rows=1000003 width=8) (actual time=0.045..18.804 rows=800002.67 loops=3)
+                                      Buffers: shared hit=2 read=15342
+                                ->  Parallel Hash  (cost=739.82..739.82 rows=11890 width=20) (actual time=1.105..1.106 rows=6707.67 loops=3)
+                                      Buckets: 32768  Batches: 1  Memory Usage: 1408kB
+                                      Buffers: shared hit=3 read=104
+                                      ->  Parallel Index Only Scan using idx_playlists_collaborative on playlists p  (cost=0.29..739.82 rows=11890 width=20) (actual time=0.075..0.677 rows=6707.67 loops=3)
+                                            Heap Fetches: 0
+                                            Index Searches: 1
+                                            Buffers: shared hit=3 read=104
+Planning:
+  Buffers: shared hit=205 read=8
+Planning Time: 0.779 ms
+Execution Time: 91.128 ms
+=== R14 run 2 ===
+Limit  (cost=71276.58..71276.70 rows=50 width=36) (actual time=89.136..90.784 rows=50.00 loops=1)
+  Buffers: shared hit=407 read=15060, temp read=1071 written=1074
+  ->  Sort  (cost=71276.58..71327.11 rows=20213 width=36) (actual time=89.135..90.781 rows=50.00 loops=1)
+        Sort Key: (count(DISTINCT pt.added_by_user_id)) DESC, (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 30kB
+        Buffers: shared hit=407 read=15060, temp read=1071 written=1074
+        ->  GroupAggregate  (cost=40334.05..70605.12 rows=20213 width=36) (actual time=61.058..89.113 rows=20123.00 loops=1)
+              Group Key: p.playlist_id
+              Buffers: shared hit=404 read=15060, temp read=1071 written=1074
+              ->  Gather Merge  (cost=40334.05..68583.81 rows=242557 width=24) (actual time=61.053..77.385 rows=241187.00 loops=1)
+                    Workers Planned: 2
+                    Workers Launched: 2
+                    Buffers: shared hit=404 read=15060, temp read=1071 written=1074
+                    ->  Sort  (cost=39334.03..39586.69 rows=101065 width=24) (actual time=59.551..62.355 rows=80395.67 loops=3)
+                          Sort Key: p.playlist_id, pt.added_by_user_id
+                          Sort Method: external merge  Disk: 2896kB
+                          Buffers: shared hit=404 read=15060, temp read=1071 written=1074
+                          Worker 0:  Sort Method: external merge  Disk: 2832kB
+                          Worker 1:  Sort Method: external merge  Disk: 2840kB
+                          ->  Parallel Hash Join  (cost=888.44..28857.54 rows=101065 width=24) (actual time=0.746..46.762 rows=80395.67 loops=3)
+                                Hash Cond: (pt.playlist_id = p.playlist_id)
+                                Buffers: shared hit=390 read=15060
+                                ->  Parallel Seq Scan on playlist_tracks pt  (cost=0.00..25344.03 rows=1000003 width=8) (actual time=0.048..18.708 rows=800002.67 loops=3)
+                                      Buffers: shared hit=284 read=15060
+                                ->  Parallel Hash  (cost=739.82..739.82 rows=11890 width=20) (actual time=0.643..0.643 rows=6707.67 loops=3)
+                                      Buckets: 32768  Batches: 1  Memory Usage: 1408kB
+                                      Buffers: shared hit=106
+                                      ->  Parallel Index Only Scan using idx_playlists_collaborative on playlists p  (cost=0.29..739.82 rows=11890 width=20) (actual time=0.015..0.415 rows=10061.50 loops=2)
+                                            Heap Fetches: 0
+                                            Index Searches: 1
+                                            Buffers: shared hit=106
+Planning:
+  Buffers: shared hit=213
+Planning Time: 0.400 ms
+Execution Time: 91.405 ms
+=== R14 run 3 ===
+Limit  (cost=71276.58..71276.70 rows=50 width=36) (actual time=89.354..91.168 rows=50.00 loops=1)
+  Buffers: shared hit=689 read=14778, temp read=1069 written=1072
+  ->  Sort  (cost=71276.58..71327.11 rows=20213 width=36) (actual time=89.354..91.165 rows=50.00 loops=1)
+        Sort Key: (count(DISTINCT pt.added_by_user_id)) DESC, (count(*)) DESC
+        Sort Method: top-N heapsort  Memory: 30kB
+        Buffers: shared hit=689 read=14778, temp read=1069 written=1072
+        ->  GroupAggregate  (cost=40334.05..70605.12 rows=20213 width=36) (actual time=62.727..89.688 rows=20123.00 loops=1)
+              Group Key: p.playlist_id
+              Buffers: shared hit=686 read=14778, temp read=1069 written=1072
+              ->  Gather Merge  (cost=40334.05..68583.81 rows=242557 width=24) (actual time=62.720..78.892 rows=241187.00 loops=1)
+                    Workers Planned: 2
+                    Workers Launched: 2
+                    Buffers: shared hit=686 read=14778, temp read=1069 written=1072
+                    ->  Sort  (cost=39334.03..39586.69 rows=101065 width=24) (actual time=61.328..64.254 rows=80395.67 loops=3)
+                          Sort Key: p.playlist_id, pt.added_by_user_id
+                          Sort Method: external merge  Disk: 2928kB
+                          Buffers: shared hit=686 read=14778, temp read=1069 written=1072
+                          Worker 0:  Sort Method: external merge  Disk: 2832kB
+                          Worker 1:  Sort Method: external merge  Disk: 2792kB
+                          ->  Parallel Hash Join  (cost=888.44..28857.54 rows=101065 width=24) (actual time=0.758..47.925 rows=80395.67 loops=3)
+                                Hash Cond: (pt.playlist_id = p.playlist_id)
+                                Buffers: shared hit=672 read=14778
+                                ->  Parallel Seq Scan on playlist_tracks pt  (cost=0.00..25344.03 rows=1000003 width=8) (actual time=0.090..19.113 rows=800002.67 loops=3)
+                                      Buffers: shared hit=566 read=14778
+                                ->  Parallel Hash  (cost=739.82..739.82 rows=11890 width=20) (actual time=0.644..0.644 rows=6707.67 loops=3)
+                                      Buckets: 32768  Batches: 1  Memory Usage: 1408kB
+                                      Buffers: shared hit=106
+                                      ->  Parallel Index Only Scan using idx_playlists_collaborative on playlists p  (cost=0.29..739.82 rows=11890 width=20) (actual time=0.015..0.398 rows=10061.50 loops=2)
+                                            Heap Fetches: 0
+                                            Index Searches: 1
+                                            Buffers: shared hit=106
+Planning:
+  Buffers: shared hit=213
+Planning Time: 0.394 ms
+Execution Time: 91.772 ms

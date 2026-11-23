@@ -1,0 +1,60 @@
+=== R13 run 1 ===
+Gather  (cost=1000.43..45167.95 rows=62637 width=24) (actual time=47.365..58.928 rows=37933.00 loops=1)
+  Workers Planned: 1
+  Workers Launched: 1
+  Buffers: shared hit=376242 read=3950
+  ->  Nested Loop Anti Join  (cost=0.43..37904.25 rows=36845 width=24) (actual time=42.939..56.064 rows=18966.50 loops=2)
+        Buffers: shared hit=376242 read=3950
+        ->  Parallel Seq Scan on playlists p  (cost=0.00..2848.47 rows=74631 width=24) (actual time=0.033..4.952 rows=63076.50 loops=2)
+              Filter: is_public
+              Rows Removed by Filter: 36924
+              Buffers: shared read=1672
+        ->  Index Only Scan using idx_streams_playlist_id on streams s  (cost=0.43..0.89 rows=22 width=4) (actual time=0.001..0.001 rows=0.70 loops=126153)
+              Index Cond: (playlist_id = p.playlist_id)
+              Heap Fetches: 0
+              Index Searches: 126153
+              Buffers: shared hit=376242 read=2278
+Planning:
+  Buffers: shared hit=364 read=6
+Planning Time: 1.183 ms
+Execution Time: 59.643 ms
+=== R13 run 2 ===
+Gather  (cost=1000.43..45167.95 rows=62637 width=24) (actual time=23.977..39.946 rows=37933.00 loops=1)
+  Workers Planned: 1
+  Workers Launched: 1
+  Buffers: shared hit=380192
+  ->  Nested Loop Anti Join  (cost=0.43..37904.25 rows=36845 width=24) (actual time=24.010..37.142 rows=18966.50 loops=2)
+        Buffers: shared hit=380192
+        ->  Parallel Seq Scan on playlists p  (cost=0.00..2848.47 rows=74631 width=24) (actual time=0.003..4.402 rows=63076.50 loops=2)
+              Filter: is_public
+              Rows Removed by Filter: 36924
+              Buffers: shared hit=1672
+        ->  Index Only Scan using idx_streams_playlist_id on streams s  (cost=0.43..0.89 rows=22 width=4) (actual time=0.000..0.000 rows=0.70 loops=126153)
+              Index Cond: (playlist_id = p.playlist_id)
+              Heap Fetches: 0
+              Index Searches: 126153
+              Buffers: shared hit=378520
+Planning:
+  Buffers: shared hit=370
+Planning Time: 0.555 ms
+Execution Time: 40.705 ms
+=== R13 run 3 ===
+Gather  (cost=1000.43..45167.95 rows=62637 width=24) (actual time=24.584..39.639 rows=37933.00 loops=1)
+  Workers Planned: 1
+  Workers Launched: 1
+  Buffers: shared hit=380192
+  ->  Nested Loop Anti Join  (cost=0.43..37904.25 rows=36845 width=24) (actual time=24.567..37.052 rows=18966.50 loops=2)
+        Buffers: shared hit=380192
+        ->  Parallel Seq Scan on playlists p  (cost=0.00..2848.47 rows=74631 width=24) (actual time=0.002..4.280 rows=63076.50 loops=2)
+              Filter: is_public
+              Rows Removed by Filter: 36924
+              Buffers: shared hit=1672
+        ->  Index Only Scan using idx_streams_playlist_id on streams s  (cost=0.43..0.89 rows=22 width=4) (actual time=0.000..0.000 rows=0.70 loops=126153)
+              Index Cond: (playlist_id = p.playlist_id)
+              Heap Fetches: 0
+              Index Searches: 126153
+              Buffers: shared hit=378520
+Planning:
+  Buffers: shared hit=370
+Planning Time: 0.556 ms
+Execution Time: 40.379 ms

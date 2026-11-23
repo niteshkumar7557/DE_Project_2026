@@ -1,0 +1,39 @@
+Seed dataset after index creation
+ database_bytes | table_bytes | index_bytes
+----------------+-------------+-------------
+      132159167 |    47235072 |    76357632
+(1 row)
+
+     relname     | table_bytes | index_bytes
+-----------------+-------------+-------------
+ albums          |     1130496 |     1548288
+ artist_follows  |     3129344 |     3170304
+ artists         |      278528 |       90112
+ liked_tracks    |     2629632 |     1327104
+ playlist_tracks |     6299648 |     7626752
+ playlists       |      704512 |      303104
+ streams         |    21143552 |    43393024
+ track_artists   |     3555328 |     3506176
+ tracks          |     5488640 |    11427840
+ users           |     2875392 |     3964928
+(10 rows)
+
+Faculty large dataset after index creation
+ database_bytes | table_bytes | index_bytes
+----------------+-------------+-------------
+     2447668927 |   937787392 |  1501306880
+(1 row)
+
+     relname     | table_bytes | index_bytes
+-----------------+-------------+-------------
+ albums          |    22257664 |    27303936
+ artist_follows  |    62160896 |    62947328
+ artists         |     4890624 |     1359872
+ liked_tracks    |    52199424 |    26345472
+ playlist_tracks |   125755392 |   152002560
+ playlists       |    13737984 |     5373952
+ streams         |   418652160 |   865296384
+ track_artists   |    70574080 |    69877760
+ tracks          |   109772800 |   208191488
+ users           |    57786368 |    82608128
+(10 rows)

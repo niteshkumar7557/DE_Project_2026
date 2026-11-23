@@ -1,0 +1,81 @@
+=== R20 run 1 ===
+Sort  (cost=1788758.74..1801253.13 rows=4997756 width=52) (actual time=1735.506..1735.511 rows=96.00 loops=1)
+  Sort Key: hourly.country_code, hourly.hour
+  Sort Method: quicksort  Memory: 28kB
+  Buffers: shared hit=13521 read=44621, temp read=16192 written=16192
+  CTE hourly
+    ->  HashAggregate  (cost=650521.19..791083.08 rows=4997756 width=43) (actual time=1735.260..1735.438 rows=96.00 loops=1)
+          Group Key: u.country_code, EXTRACT(hour FROM s.started_at)
+          Planned Partitions: 128  Batches: 1  Memory Usage: 1057kB
+          Buffers: shared hit=13515 read=44621, temp read=16192 written=16192
+          ->  Hash Join  (cost=22892.00..200723.15 rows=4997756 width=35) (actual time=59.131..1326.639 rows=5000000.00 loops=1)
+                Hash Cond: (s.user_id = u.user_id)
+                Buffers: shared hit=13515 read=44621, temp read=16192 written=16192
+                ->  Seq Scan on streams s  (cost=0.00..101065.56 rows=4997756 width=12) (actual time=0.020..239.921 rows=5000000.00 loops=1)
+                      Buffers: shared hit=13515 read=37573
+                ->  Hash  (cost=13048.00..13048.00 rows=600000 width=7) (actual time=58.808..58.809 rows=600000.00 loops=1)
+                      Buckets: 262144  Batches: 4  Memory Usage: 7906kB
+                      Buffers: shared read=7048, temp written=1537
+                      ->  Seq Scan on users u  (cost=0.00..13048.00 rows=600000 width=7) (actual time=0.014..23.237 rows=600000.00 loops=1)
+                            Buffers: shared read=7048
+  ->  CTE Scan on hourly  (cost=0.00..99955.12 rows=4997756 width=52) (actual time=1735.263..1735.446 rows=96.00 loops=1)
+        Storage: Memory  Maximum Storage: 20kB
+        Buffers: shared hit=13515 read=44621, temp read=16192 written=16192
+Planning:
+  Buffers: shared hit=386 read=56
+Planning Time: 1.043 ms
+Execution Time: 1735.716 ms
+=== R20 run 2 ===
+Sort  (cost=1788758.74..1801253.13 rows=4997756 width=52) (actual time=1852.399..1852.402 rows=96.00 loops=1)
+  Sort Key: hourly.country_code, hourly.hour
+  Sort Method: quicksort  Memory: 28kB
+  Buffers: shared hit=13709 read=44433, temp read=16192 written=16192
+  CTE hourly
+    ->  HashAggregate  (cost=650521.19..791083.08 rows=4997756 width=43) (actual time=1852.215..1852.336 rows=96.00 loops=1)
+          Group Key: u.country_code, EXTRACT(hour FROM s.started_at)
+          Planned Partitions: 128  Batches: 1  Memory Usage: 1057kB
+          Buffers: shared hit=13703 read=44433, temp read=16192 written=16192
+          ->  Hash Join  (cost=22892.00..200723.15 rows=4997756 width=35) (actual time=63.254..1425.544 rows=5000000.00 loops=1)
+                Hash Cond: (s.user_id = u.user_id)
+                Buffers: shared hit=13703 read=44433, temp read=16192 written=16192
+                ->  Seq Scan on streams s  (cost=0.00..101065.56 rows=4997756 width=12) (actual time=0.041..245.620 rows=5000000.00 loops=1)
+                      Buffers: shared hit=13609 read=37479
+                ->  Hash  (cost=13048.00..13048.00 rows=600000 width=7) (actual time=62.911..62.911 rows=600000.00 loops=1)
+                      Buckets: 262144  Batches: 4  Memory Usage: 7906kB
+                      Buffers: shared hit=94 read=6954, temp written=1537
+                      ->  Seq Scan on users u  (cost=0.00..13048.00 rows=600000 width=7) (actual time=0.018..23.171 rows=600000.00 loops=1)
+                            Buffers: shared hit=94 read=6954
+  ->  CTE Scan on hourly  (cost=0.00..99955.12 rows=4997756 width=52) (actual time=1852.216..1852.346 rows=96.00 loops=1)
+        Storage: Memory  Maximum Storage: 20kB
+        Buffers: shared hit=13703 read=44433, temp read=16192 written=16192
+Planning:
+  Buffers: shared hit=442
+Planning Time: 0.659 ms
+Execution Time: 1852.550 ms
+=== R20 run 3 ===
+Sort  (cost=1788758.74..1801253.13 rows=4997756 width=52) (actual time=1758.107..1758.114 rows=96.00 loops=1)
+  Sort Key: hourly.country_code, hourly.hour
+  Sort Method: quicksort  Memory: 28kB
+  Buffers: shared hit=13897 read=44245, temp read=16192 written=16192
+  CTE hourly
+    ->  HashAggregate  (cost=650521.19..791083.08 rows=4997756 width=43) (actual time=1757.895..1758.036 rows=96.00 loops=1)
+          Group Key: u.country_code, EXTRACT(hour FROM s.started_at)
+          Planned Partitions: 128  Batches: 1  Memory Usage: 1057kB
+          Buffers: shared hit=13891 read=44245, temp read=16192 written=16192
+          ->  Hash Join  (cost=22892.00..200723.15 rows=4997756 width=35) (actual time=56.940..1345.737 rows=5000000.00 loops=1)
+                Hash Cond: (s.user_id = u.user_id)
+                Buffers: shared hit=13891 read=44245, temp read=16192 written=16192
+                ->  Seq Scan on streams s  (cost=0.00..101065.56 rows=4997756 width=12) (actual time=0.038..241.647 rows=5000000.00 loops=1)
+                      Buffers: shared hit=13703 read=37385
+                ->  Hash  (cost=13048.00..13048.00 rows=600000 width=7) (actual time=56.604..56.606 rows=600000.00 loops=1)
+                      Buckets: 262144  Batches: 4  Memory Usage: 7906kB
+                      Buffers: shared hit=188 read=6860, temp written=1537
+                      ->  Seq Scan on users u  (cost=0.00..13048.00 rows=600000 width=7) (actual time=0.016..23.115 rows=600000.00 loops=1)
+                            Buffers: shared hit=188 read=6860
+  ->  CTE Scan on hourly  (cost=0.00..99955.12 rows=4997756 width=52) (actual time=1757.898..1758.044 rows=96.00 loops=1)
+        Storage: Memory  Maximum Storage: 20kB
+        Buffers: shared hit=13891 read=44245, temp read=16192 written=16192
+Planning:
+  Buffers: shared hit=442
+Planning Time: 0.681 ms
+Execution Time: 1758.243 ms

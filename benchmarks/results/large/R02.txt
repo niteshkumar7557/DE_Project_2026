@@ -1,0 +1,39 @@
+=== R02 run 1 ===
+Sort  (cost=8.73..8.75 rows=9 width=24) (actual time=0.197..0.198 rows=2.00 loops=1)
+  Sort Key: disc_no, track_no
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=5 read=2
+  ->  Index Scan using idx_tracks_album_covering on tracks  (cost=0.43..8.59 rows=9 width=24) (actual time=0.191..0.192 rows=2.00 loops=1)
+        Index Cond: (album_id = 1469)
+        Index Searches: 1
+        Buffers: shared hit=2 read=2
+Planning:
+  Buffers: shared hit=191
+Planning Time: 0.278 ms
+Execution Time: 0.221 ms
+=== R02 run 2 ===
+Sort  (cost=8.73..8.75 rows=9 width=24) (actual time=0.024..0.025 rows=2.00 loops=1)
+  Sort Key: disc_no, track_no
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=7
+  ->  Index Scan using idx_tracks_album_covering on tracks  (cost=0.43..8.59 rows=9 width=24) (actual time=0.018..0.018 rows=2.00 loops=1)
+        Index Cond: (album_id = 1469)
+        Index Searches: 1
+        Buffers: shared hit=4
+Planning:
+  Buffers: shared hit=191
+Planning Time: 0.306 ms
+Execution Time: 0.048 ms
+=== R02 run 3 ===
+Sort  (cost=8.73..8.75 rows=9 width=24) (actual time=0.018..0.018 rows=2.00 loops=1)
+  Sort Key: disc_no, track_no
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=7
+  ->  Index Scan using idx_tracks_album_covering on tracks  (cost=0.43..8.59 rows=9 width=24) (actual time=0.011..0.012 rows=2.00 loops=1)
+        Index Cond: (album_id = 1469)
+        Index Searches: 1
+        Buffers: shared hit=4
+Planning:
+  Buffers: shared hit=191
+Planning Time: 0.289 ms
+Execution Time: 0.036 ms

@@ -1,0 +1,78 @@
+=== R11 run 1 ===
+Sort  (cost=35.03..35.03 rows=2 width=50) (actual time=1.288..1.288 rows=3.00 loops=1)
+  Sort Key: a.release_date DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=22 read=18
+  ->  Nested Loop  (cost=1.14..35.02 rows=2 width=50) (actual time=0.525..1.281 rows=3.00 loops=1)
+        Buffers: shared hit=19 read=18
+        ->  Nested Loop  (cost=0.85..33.83 rows=2 width=39) (actual time=0.517..1.266 rows=3.00 loops=1)
+              Buffers: shared hit=14 read=14
+              ->  Index Only Scan using artist_follows_pkey on artist_follows f  (cost=0.43..8.48 rows=3 width=4) (actual time=0.264..0.264 rows=7.00 loops=1)
+                    Index Cond: (user_id = 1038)
+                    Heap Fetches: 0
+                    Index Searches: 1
+                    Buffers: shared hit=1 read=3
+              ->  Index Scan using idx_albums_artist_release on albums a  (cost=0.42..8.44 rows=1 width=35) (actual time=0.142..0.143 rows=0.43 loops=7)
+                    Index Cond: ((artist_id = f.artist_id) AND (release_date >= '2026-01-01'::date))
+                    Index Searches: 7
+                    Buffers: shared hit=13 read=11
+        ->  Index Scan using artists_pkey on artists ar  (cost=0.29..0.59 rows=1 width=23) (actual time=0.005..0.005 rows=1.00 loops=3)
+              Index Cond: (artist_id = a.artist_id)
+              Index Searches: 3
+              Buffers: shared hit=5 read=4
+Planning:
+  Buffers: shared hit=358 read=21
+Planning Time: 2.293 ms
+Execution Time: 1.312 ms
+=== R11 run 2 ===
+Sort  (cost=35.03..35.03 rows=2 width=50) (actual time=0.043..0.044 rows=3.00 loops=1)
+  Sort Key: a.release_date DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=40
+  ->  Nested Loop  (cost=1.14..35.02 rows=2 width=50) (actual time=0.014..0.037 rows=3.00 loops=1)
+        Buffers: shared hit=37
+        ->  Nested Loop  (cost=0.85..33.83 rows=2 width=39) (actual time=0.009..0.029 rows=3.00 loops=1)
+              Buffers: shared hit=28
+              ->  Index Only Scan using artist_follows_pkey on artist_follows f  (cost=0.43..8.48 rows=3 width=4) (actual time=0.004..0.004 rows=7.00 loops=1)
+                    Index Cond: (user_id = 1038)
+                    Heap Fetches: 0
+                    Index Searches: 1
+                    Buffers: shared hit=4
+              ->  Index Scan using idx_albums_artist_release on albums a  (cost=0.42..8.44 rows=1 width=35) (actual time=0.003..0.003 rows=0.43 loops=7)
+                    Index Cond: ((artist_id = f.artist_id) AND (release_date >= '2026-01-01'::date))
+                    Index Searches: 7
+                    Buffers: shared hit=24
+        ->  Index Scan using artists_pkey on artists ar  (cost=0.29..0.59 rows=1 width=23) (actual time=0.002..0.002 rows=1.00 loops=3)
+              Index Cond: (artist_id = a.artist_id)
+              Index Searches: 3
+              Buffers: shared hit=9
+Planning:
+  Buffers: shared hit=379
+Planning Time: 0.589 ms
+Execution Time: 0.068 ms
+=== R11 run 3 ===
+Sort  (cost=35.03..35.03 rows=2 width=50) (actual time=0.042..0.042 rows=3.00 loops=1)
+  Sort Key: a.release_date DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=40
+  ->  Nested Loop  (cost=1.14..35.02 rows=2 width=50) (actual time=0.014..0.035 rows=3.00 loops=1)
+        Buffers: shared hit=37
+        ->  Nested Loop  (cost=0.85..33.83 rows=2 width=39) (actual time=0.009..0.028 rows=3.00 loops=1)
+              Buffers: shared hit=28
+              ->  Index Only Scan using artist_follows_pkey on artist_follows f  (cost=0.43..8.48 rows=3 width=4) (actual time=0.003..0.004 rows=7.00 loops=1)
+                    Index Cond: (user_id = 1038)
+                    Heap Fetches: 0
+                    Index Searches: 1
+                    Buffers: shared hit=4
+              ->  Index Scan using idx_albums_artist_release on albums a  (cost=0.42..8.44 rows=1 width=35) (actual time=0.003..0.003 rows=0.43 loops=7)
+                    Index Cond: ((artist_id = f.artist_id) AND (release_date >= '2026-01-01'::date))
+                    Index Searches: 7
+                    Buffers: shared hit=24
+        ->  Index Scan using artists_pkey on artists ar  (cost=0.29..0.59 rows=1 width=23) (actual time=0.002..0.002 rows=1.00 loops=3)
+              Index Cond: (artist_id = a.artist_id)
+              Index Searches: 3
+              Buffers: shared hit=9
+Planning:
+  Buffers: shared hit=379
+Planning Time: 0.595 ms
+Execution Time: 0.065 ms

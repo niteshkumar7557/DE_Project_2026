@@ -1,0 +1,111 @@
+=== R09 run 1 ===
+Limit  (cost=61.87..61.89 rows=5 width=55) (actual time=1.035..1.035 rows=5.00 loops=1)
+  Buffers: shared hit=23 read=25
+  ->  Sort  (cost=61.87..61.89 rows=7 width=55) (actual time=1.034..1.035 rows=5.00 loops=1)
+        Sort Key: (round(((sum(s.ms_played))::numeric / 60000.0), 1)) DESC
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=23 read=25
+        ->  GroupAggregate  (cost=61.58..61.77 rows=7 width=55) (actual time=1.026..1.028 rows=5.00 loops=1)
+              Group Key: ta.artist_id, ar.artist_name
+              Buffers: shared hit=20 read=25
+              ->  Sort  (cost=61.58..61.60 rows=7 width=27) (actual time=1.018..1.018 rows=5.00 loops=1)
+                    Sort Key: ta.artist_id, ar.artist_name
+                    Sort Method: quicksort  Memory: 25kB
+                    Buffers: shared hit=20 read=25
+                    ->  Nested Loop  (cost=1.15..61.48 rows=7 width=27) (actual time=0.196..1.010 rows=5.00 loops=1)
+                          Buffers: shared hit=14 read=25
+                          ->  Nested Loop  (cost=0.86..59.31 rows=7 width=8) (actual time=0.187..0.979 rows=5.00 loops=1)
+                                Buffers: shared hit=9 read=15
+                                ->  Index Only Scan using idx_streams_user_started on streams s  (cost=0.43..8.57 rows=6 width=8) (actual time=0.006..0.006 rows=5.00 loops=1)
+                                      Index Cond: ((user_id = 1038) AND (started_at >= '2025-01-01 00:00:00+05:30'::timestamp with time zone) AND (started_at < '2026-01-01 00:00:00+05:30'::timestamp with time zone))
+                                      Heap Fetches: 0
+                                      Index Searches: 1
+                                      Buffers: shared hit=4
+                                ->  Index Scan using track_artists_pkey on track_artists ta  (cost=0.43..8.45 rows=1 width=8) (actual time=0.194..0.194 rows=1.00 loops=5)
+                                      Index Cond: (track_id = s.track_id)
+                                      Filter: (role = 'PRIMARY'::text)
+                                      Rows Removed by Filter: 0
+                                      Index Searches: 5
+                                      Buffers: shared hit=5 read=15
+                          ->  Index Scan using artists_pkey on artists ar  (cost=0.29..0.31 rows=1 width=23) (actual time=0.006..0.006 rows=1.00 loops=5)
+                                Index Cond: (artist_id = ta.artist_id)
+                                Index Searches: 5
+                                Buffers: shared hit=5 read=10
+Planning:
+  Buffers: shared hit=376 read=4
+Planning Time: 0.966 ms
+Execution Time: 1.059 ms
+=== R09 run 2 ===
+Limit  (cost=61.87..61.89 rows=5 width=55) (actual time=0.061..0.062 rows=5.00 loops=1)
+  Buffers: shared hit=48
+  ->  Sort  (cost=61.87..61.89 rows=7 width=55) (actual time=0.061..0.061 rows=5.00 loops=1)
+        Sort Key: (round(((sum(s.ms_played))::numeric / 60000.0), 1)) DESC
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=48
+        ->  GroupAggregate  (cost=61.58..61.77 rows=7 width=55) (actual time=0.053..0.055 rows=5.00 loops=1)
+              Group Key: ta.artist_id, ar.artist_name
+              Buffers: shared hit=45
+              ->  Sort  (cost=61.58..61.60 rows=7 width=27) (actual time=0.046..0.047 rows=5.00 loops=1)
+                    Sort Key: ta.artist_id, ar.artist_name
+                    Sort Method: quicksort  Memory: 25kB
+                    Buffers: shared hit=45
+                    ->  Nested Loop  (cost=1.15..61.48 rows=7 width=27) (actual time=0.015..0.040 rows=5.00 loops=1)
+                          Buffers: shared hit=39
+                          ->  Nested Loop  (cost=0.86..59.31 rows=7 width=8) (actual time=0.012..0.026 rows=5.00 loops=1)
+                                Buffers: shared hit=24
+                                ->  Index Only Scan using idx_streams_user_started on streams s  (cost=0.43..8.57 rows=6 width=8) (actual time=0.006..0.006 rows=5.00 loops=1)
+                                      Index Cond: ((user_id = 1038) AND (started_at >= '2025-01-01 00:00:00+05:30'::timestamp with time zone) AND (started_at < '2026-01-01 00:00:00+05:30'::timestamp with time zone))
+                                      Heap Fetches: 0
+                                      Index Searches: 1
+                                      Buffers: shared hit=4
+                                ->  Index Scan using track_artists_pkey on track_artists ta  (cost=0.43..8.45 rows=1 width=8) (actual time=0.004..0.004 rows=1.00 loops=5)
+                                      Index Cond: (track_id = s.track_id)
+                                      Filter: (role = 'PRIMARY'::text)
+                                      Rows Removed by Filter: 0
+                                      Index Searches: 5
+                                      Buffers: shared hit=20
+                          ->  Index Scan using artists_pkey on artists ar  (cost=0.29..0.31 rows=1 width=23) (actual time=0.002..0.002 rows=1.00 loops=5)
+                                Index Cond: (artist_id = ta.artist_id)
+                                Index Searches: 5
+                                Buffers: shared hit=15
+Planning:
+  Buffers: shared hit=380
+Planning Time: 0.650 ms
+Execution Time: 0.086 ms
+=== R09 run 3 ===
+Limit  (cost=61.87..61.89 rows=5 width=55) (actual time=0.061..0.061 rows=5.00 loops=1)
+  Buffers: shared hit=48
+  ->  Sort  (cost=61.87..61.89 rows=7 width=55) (actual time=0.060..0.061 rows=5.00 loops=1)
+        Sort Key: (round(((sum(s.ms_played))::numeric / 60000.0), 1)) DESC
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=48
+        ->  GroupAggregate  (cost=61.58..61.77 rows=7 width=55) (actual time=0.053..0.055 rows=5.00 loops=1)
+              Group Key: ta.artist_id, ar.artist_name
+              Buffers: shared hit=45
+              ->  Sort  (cost=61.58..61.60 rows=7 width=27) (actual time=0.047..0.047 rows=5.00 loops=1)
+                    Sort Key: ta.artist_id, ar.artist_name
+                    Sort Method: quicksort  Memory: 25kB
+                    Buffers: shared hit=45
+                    ->  Nested Loop  (cost=1.15..61.48 rows=7 width=27) (actual time=0.015..0.039 rows=5.00 loops=1)
+                          Buffers: shared hit=39
+                          ->  Nested Loop  (cost=0.86..59.31 rows=7 width=8) (actual time=0.012..0.027 rows=5.00 loops=1)
+                                Buffers: shared hit=24
+                                ->  Index Only Scan using idx_streams_user_started on streams s  (cost=0.43..8.57 rows=6 width=8) (actual time=0.006..0.006 rows=5.00 loops=1)
+                                      Index Cond: ((user_id = 1038) AND (started_at >= '2025-01-01 00:00:00+05:30'::timestamp with time zone) AND (started_at < '2026-01-01 00:00:00+05:30'::timestamp with time zone))
+                                      Heap Fetches: 0
+                                      Index Searches: 1
+                                      Buffers: shared hit=4
+                                ->  Index Scan using track_artists_pkey on track_artists ta  (cost=0.43..8.45 rows=1 width=8) (actual time=0.004..0.004 rows=1.00 loops=5)
+                                      Index Cond: (track_id = s.track_id)
+                                      Filter: (role = 'PRIMARY'::text)
+                                      Rows Removed by Filter: 0
+                                      Index Searches: 5
+                                      Buffers: shared hit=20
+                          ->  Index Scan using artists_pkey on artists ar  (cost=0.29..0.31 rows=1 width=23) (actual time=0.002..0.002 rows=1.00 loops=5)
+                                Index Cond: (artist_id = ta.artist_id)
+                                Index Searches: 5
+                                Buffers: shared hit=15
+Planning:
+  Buffers: shared hit=380
+Planning Time: 0.648 ms
+Execution Time: 0.088 ms

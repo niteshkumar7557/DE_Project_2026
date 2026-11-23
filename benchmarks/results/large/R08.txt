@@ -1,0 +1,90 @@
+=== R08 run 1 ===
+Sort  (cost=359.64..359.98 rows=136 width=59) (actual time=4.153..4.161 rows=339.00 loops=1)
+  Sort Key: (count(*)) DESC
+  Sort Method: quicksort  Memory: 43kB
+  Buffers: shared hit=2422 read=1295
+  ->  GroupAggregate  (cost=1.29..354.82 rows=136 width=59) (actual time=0.046..4.114 rows=339.00 loops=1)
+        Group Key: t.track_id
+        Buffers: shared hit=2419 read=1295
+        ->  Nested Loop  (cost=1.29..350.74 rows=136 width=20) (actual time=0.022..3.968 rows=1240.00 loops=1)
+              Join Filter: (ta.track_id = s.track_id)
+              Buffers: shared hit=2419 read=1295
+              ->  Nested Loop  (cost=0.85..321.54 rows=37 width=23) (actual time=0.014..0.489 rows=352.00 loops=1)
+                    Buffers: shared hit=1368 read=45
+                    ->  Index Only Scan using idx_track_artists_artist_track on track_artists ta  (cost=0.43..9.07 rows=37 width=4) (actual time=0.008..0.022 rows=352.00 loops=1)
+                          Index Cond: (artist_id = 33)
+                          Heap Fetches: 0
+                          Index Searches: 1
+                          Buffers: shared hit=3 read=2
+                    ->  Index Scan using tracks_pkey on tracks t  (cost=0.43..8.45 rows=1 width=19) (actual time=0.001..0.001 rows=1.00 loops=352)
+                          Index Cond: (track_id = ta.track_id)
+                          Index Searches: 352
+                          Buffers: shared hit=1365 read=43
+              ->  Index Scan using idx_streams_track_started on streams s  (cost=0.43..0.73 rows=5 width=5) (actual time=0.003..0.010 rows=3.52 loops=352)
+                    Index Cond: (track_id = t.track_id)
+                    Index Searches: 352
+                    Buffers: shared hit=1051 read=1250
+Planning:
+  Buffers: shared hit=467
+Planning Time: 0.758 ms
+Execution Time: 4.199 ms
+=== R08 run 2 ===
+Sort  (cost=359.64..359.98 rows=136 width=59) (actual time=1.811..1.816 rows=339.00 loops=1)
+  Sort Key: (count(*)) DESC
+  Sort Method: quicksort  Memory: 43kB
+  Buffers: shared hit=3717
+  ->  GroupAggregate  (cost=1.29..354.82 rows=136 width=59) (actual time=0.032..1.779 rows=339.00 loops=1)
+        Group Key: t.track_id
+        Buffers: shared hit=3714
+        ->  Nested Loop  (cost=1.29..350.74 rows=136 width=20) (actual time=0.018..1.664 rows=1240.00 loops=1)
+              Join Filter: (ta.track_id = s.track_id)
+              Buffers: shared hit=3714
+              ->  Nested Loop  (cost=0.85..321.54 rows=37 width=23) (actual time=0.012..0.367 rows=352.00 loops=1)
+                    Buffers: shared hit=1413
+                    ->  Index Only Scan using idx_track_artists_artist_track on track_artists ta  (cost=0.43..9.07 rows=37 width=4) (actual time=0.006..0.016 rows=352.00 loops=1)
+                          Index Cond: (artist_id = 33)
+                          Heap Fetches: 0
+                          Index Searches: 1
+                          Buffers: shared hit=5
+                    ->  Index Scan using tracks_pkey on tracks t  (cost=0.43..8.45 rows=1 width=19) (actual time=0.001..0.001 rows=1.00 loops=352)
+                          Index Cond: (track_id = ta.track_id)
+                          Index Searches: 352
+                          Buffers: shared hit=1408
+              ->  Index Scan using idx_streams_track_started on streams s  (cost=0.43..0.73 rows=5 width=5) (actual time=0.001..0.003 rows=3.52 loops=352)
+                    Index Cond: (track_id = t.track_id)
+                    Index Searches: 352
+                    Buffers: shared hit=2301
+Planning:
+  Buffers: shared hit=467
+Planning Time: 0.734 ms
+Execution Time: 1.852 ms
+=== R08 run 3 ===
+Sort  (cost=359.64..359.98 rows=136 width=59) (actual time=1.896..1.902 rows=339.00 loops=1)
+  Sort Key: (count(*)) DESC
+  Sort Method: quicksort  Memory: 43kB
+  Buffers: shared hit=3717
+  ->  GroupAggregate  (cost=1.29..354.82 rows=136 width=59) (actual time=0.033..1.862 rows=339.00 loops=1)
+        Group Key: t.track_id
+        Buffers: shared hit=3714
+        ->  Nested Loop  (cost=1.29..350.74 rows=136 width=20) (actual time=0.019..1.747 rows=1240.00 loops=1)
+              Join Filter: (ta.track_id = s.track_id)
+              Buffers: shared hit=3714
+              ->  Nested Loop  (cost=0.85..321.54 rows=37 width=23) (actual time=0.013..0.387 rows=352.00 loops=1)
+                    Buffers: shared hit=1413
+                    ->  Index Only Scan using idx_track_artists_artist_track on track_artists ta  (cost=0.43..9.07 rows=37 width=4) (actual time=0.006..0.015 rows=352.00 loops=1)
+                          Index Cond: (artist_id = 33)
+                          Heap Fetches: 0
+                          Index Searches: 1
+                          Buffers: shared hit=5
+                    ->  Index Scan using tracks_pkey on tracks t  (cost=0.43..8.45 rows=1 width=19) (actual time=0.001..0.001 rows=1.00 loops=352)
+                          Index Cond: (track_id = ta.track_id)
+                          Index Searches: 352
+                          Buffers: shared hit=1408
+              ->  Index Scan using idx_streams_track_started on streams s  (cost=0.43..0.73 rows=5 width=5) (actual time=0.002..0.004 rows=3.52 loops=352)
+                    Index Cond: (track_id = t.track_id)
+                    Index Searches: 352
+                    Buffers: shared hit=2301
+Planning:
+  Buffers: shared hit=467
+Planning Time: 0.777 ms
+Execution Time: 1.938 ms

@@ -1,0 +1,120 @@
+=== R25 run 1 ===
+Limit  (cost=21378.24..21378.37 rows=50 width=31) (actual time=50.118..50.141 rows=50.00 loops=1)
+  Buffers: shared hit=51961 read=8633
+  ->  Sort  (cost=21378.24..21467.89 rows=35860 width=31) (actual time=50.117..50.138 rows=50.00 loops=1)
+        Sort Key: (count(s.stream_id)) DESC, a.release_date DESC
+        Sort Method: top-N heapsort  Memory: 31kB
+        Buffers: shared hit=51961 read=8633
+        ->  HashAggregate  (cost=19828.40..20187.00 rows=35860 width=31) (actual time=48.692..49.461 rows=11165.00 loops=1)
+              Group Key: t.track_id, a.release_date
+              Batches: 1  Memory Usage: 1817kB
+              Buffers: shared hit=51955 read=8633
+              ->  Gather  (cost=1022.50..19559.45 rows=35860 width=31) (actual time=0.446..46.060 rows=20312.00 loops=1)
+                    Workers Planned: 1
+                    Workers Launched: 1
+                    Buffers: shared hit=51955 read=8633
+                    ->  Nested Loop Left Join  (cost=22.50..14973.45 rows=21094 width=31) (actual time=0.437..45.455 rows=10156.00 loops=2)
+                          Buffers: shared hit=51955 read=8633
+                          ->  Nested Loop  (cost=22.07..10512.99 rows=5742 width=23) (actual time=0.407..31.512 rows=5582.50 loops=2)
+                                Buffers: shared hit=5918 read=3617
+                                ->  Parallel Bitmap Heap Scan on albums a  (cost=21.64..2541.17 rows=1013 width=8) (actual time=0.195..1.038 rows=998.50 loops=2)
+                                      Recheck Cond: (release_date >= '2026-05-31'::date)
+                                      Heap Blocks: exact=690
+                                      Buffers: shared hit=1423 read=2
+                                      Worker 0:  Heap Blocks: exact=711
+                                      ->  Bitmap Index Scan on idx_albums_release_date  (cost=0.00..21.21 rows=1722 width=0) (actual time=0.242..0.242 rows=1997.00 loops=1)
+                                            Index Cond: (release_date >= '2026-05-31'::date)
+                                            Index Searches: 1
+                                            Buffers: shared hit=2 read=2
+                                ->  Index Scan using idx_tracks_album_covering on tracks t  (cost=0.43..7.78 rows=9 width=23) (actual time=0.029..0.030 rows=5.59 loops=1997)
+                                      Index Cond: (album_id = a.album_id)
+                                      Index Searches: 1997
+                                      Buffers: shared hit=4495 read=3615
+                          ->  Index Scan using idx_streams_track_started on streams s  (cost=0.43..0.73 rows=5 width=12) (actual time=0.002..0.002 rows=1.58 loops=11165)
+                                Index Cond: (track_id = t.track_id)
+                                Index Searches: 11165
+                                Buffers: shared hit=46037 read=5016
+Planning:
+  Buffers: shared hit=519 read=9
+Planning Time: 2.131 ms
+Execution Time: 50.250 ms
+=== R25 run 2 ===
+Limit  (cost=21378.24..21378.37 rows=50 width=31) (actual time=16.858..16.879 rows=50.00 loops=1)
+  Buffers: shared hit=59075 read=1519
+  ->  Sort  (cost=21378.24..21467.89 rows=35860 width=31) (actual time=16.857..16.877 rows=50.00 loops=1)
+        Sort Key: (count(s.stream_id)) DESC, a.release_date DESC
+        Sort Method: top-N heapsort  Memory: 31kB
+        Buffers: shared hit=59075 read=1519
+        ->  HashAggregate  (cost=19828.40..20187.00 rows=35860 width=31) (actual time=15.328..16.148 rows=11165.00 loops=1)
+              Group Key: t.track_id, a.release_date
+              Batches: 1  Memory Usage: 1817kB
+              Buffers: shared hit=59069 read=1519
+              ->  Gather  (cost=1022.50..19559.45 rows=35860 width=31) (actual time=0.265..13.024 rows=20312.00 loops=1)
+                    Workers Planned: 1
+                    Workers Launched: 1
+                    Buffers: shared hit=59069 read=1519
+                    ->  Nested Loop Left Join  (cost=22.50..14973.45 rows=21094 width=31) (actual time=0.147..12.631 rows=10156.00 loops=2)
+                          Buffers: shared hit=59069 read=1519
+                          ->  Nested Loop  (cost=22.07..10512.99 rows=5742 width=23) (actual time=0.132..4.487 rows=5582.50 loops=2)
+                                Buffers: shared hit=8326 read=1209
+                                ->  Parallel Bitmap Heap Scan on albums a  (cost=21.64..2541.17 rows=1013 width=8) (actual time=0.107..0.810 rows=998.50 loops=2)
+                                      Recheck Cond: (release_date >= '2026-05-31'::date)
+                                      Heap Blocks: exact=673
+                                      Buffers: shared hit=1423 read=2
+                                      Worker 0:  Heap Blocks: exact=728
+                                      ->  Bitmap Index Scan on idx_albums_release_date  (cost=0.00..21.21 rows=1722 width=0) (actual time=0.083..0.083 rows=1997.00 loops=1)
+                                            Index Cond: (release_date >= '2026-05-31'::date)
+                                            Index Searches: 1
+                                            Buffers: shared hit=2 read=2
+                                ->  Index Scan using idx_tracks_album_covering on tracks t  (cost=0.43..7.78 rows=9 width=23) (actual time=0.003..0.003 rows=5.59 loops=1997)
+                                      Index Cond: (album_id = a.album_id)
+                                      Index Searches: 1997
+                                      Buffers: shared hit=6903 read=1207
+                          ->  Index Scan using idx_streams_track_started on streams s  (cost=0.43..0.73 rows=5 width=12) (actual time=0.001..0.001 rows=1.58 loops=11165)
+                                Index Cond: (track_id = t.track_id)
+                                Index Searches: 11165
+                                Buffers: shared hit=50743 read=310
+Planning:
+  Buffers: shared hit=518 read=10
+Planning Time: 0.913 ms
+Execution Time: 16.971 ms
+=== R25 run 3 ===
+Limit  (cost=21378.24..21378.37 rows=50 width=31) (actual time=15.658..15.678 rows=50.00 loops=1)
+  Buffers: shared hit=60594
+  ->  Sort  (cost=21378.24..21467.89 rows=35860 width=31) (actual time=15.657..15.676 rows=50.00 loops=1)
+        Sort Key: (count(s.stream_id)) DESC, a.release_date DESC
+        Sort Method: top-N heapsort  Memory: 31kB
+        Buffers: shared hit=60594
+        ->  HashAggregate  (cost=19828.40..20187.00 rows=35860 width=31) (actual time=14.249..15.011 rows=11165.00 loops=1)
+              Group Key: t.track_id, a.release_date
+              Batches: 1  Memory Usage: 1817kB
+              Buffers: shared hit=60588
+              ->  Gather  (cost=1022.50..19559.45 rows=35860 width=31) (actual time=0.251..12.002 rows=20312.00 loops=1)
+                    Workers Planned: 1
+                    Workers Launched: 1
+                    Buffers: shared hit=60588
+                    ->  Nested Loop Left Join  (cost=22.50..14973.45 rows=21094 width=31) (actual time=0.113..11.527 rows=10156.00 loops=2)
+                          Buffers: shared hit=60588
+                          ->  Nested Loop  (cost=22.07..10512.99 rows=5742 width=23) (actual time=0.107..3.581 rows=5582.50 loops=2)
+                                Buffers: shared hit=9535
+                                ->  Parallel Bitmap Heap Scan on albums a  (cost=21.64..2541.17 rows=1013 width=8) (actual time=0.100..0.805 rows=998.50 loops=2)
+                                      Recheck Cond: (release_date >= '2026-05-31'::date)
+                                      Heap Blocks: exact=687
+                                      Buffers: shared hit=1425
+                                      Worker 0:  Heap Blocks: exact=714
+                                      ->  Bitmap Index Scan on idx_albums_release_date  (cost=0.00..21.21 rows=1722 width=0) (actual time=0.079..0.079 rows=1997.00 loops=1)
+                                            Index Cond: (release_date >= '2026-05-31'::date)
+                                            Index Searches: 1
+                                            Buffers: shared hit=4
+                                ->  Index Scan using idx_tracks_album_covering on tracks t  (cost=0.43..7.78 rows=9 width=23) (actual time=0.002..0.002 rows=5.59 loops=1997)
+                                      Index Cond: (album_id = a.album_id)
+                                      Index Searches: 1997
+                                      Buffers: shared hit=8110
+                          ->  Index Scan using idx_streams_track_started on streams s  (cost=0.43..0.73 rows=5 width=12) (actual time=0.001..0.001 rows=1.58 loops=11165)
+                                Index Cond: (track_id = t.track_id)
+                                Index Searches: 11165
+                                Buffers: shared hit=51053
+Planning:
+  Buffers: shared hit=528
+Planning Time: 0.835 ms
+Execution Time: 15.765 ms

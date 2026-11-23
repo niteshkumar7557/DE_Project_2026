@@ -8,6 +8,7 @@
 -- - R13: NOT EXISTS replacing NOT IN to fix the SQL three-valued logic NULL trap
 -- - R19: Single join/grouping replacing two correlated subqueries per artist
 -- - R20: Materialized CTE to enforce HashAggregate in memory and prevent disk spill
+-- - R22 (Phase 5): Disjoint playlist ID ranges for parallel aggregation at scale
 -- All other queries remain structurally identical, accelerated by Phase 4 indexes.
 -- =====================================================================
 SET search_path TO spotify;
@@ -225,10 +226,30 @@ WHERE t.isrc = 'INASA1301389';
 
 -- @R22
 -- Playlist hygiene: playlists that contain the same track more than once
-SELECT playlist_id, track_id, count(*) AS copies
-FROM playlist_tracks
-GROUP BY playlist_id, track_id
-HAVING count(*) > 1
+-- These bounds balance the faculty dataset's 200,000 playlist IDs. Open
+-- ends cover the entire ID domain, and all tracks of a playlist stay together.
+SELECT playlist_id, track_id, copies
+FROM (
+  SELECT playlist_id, track_id, count(*) AS copies
+  FROM playlist_tracks
+  WHERE playlist_id <= 50000
+  GROUP BY playlist_id, track_id HAVING count(*) > 1
+  UNION ALL
+  SELECT playlist_id, track_id, count(*) AS copies
+  FROM playlist_tracks
+  WHERE playlist_id > 50000 AND playlist_id <= 100000
+  GROUP BY playlist_id, track_id HAVING count(*) > 1
+  UNION ALL
+  SELECT playlist_id, track_id, count(*) AS copies
+  FROM playlist_tracks
+  WHERE playlist_id > 100000 AND playlist_id <= 150000
+  GROUP BY playlist_id, track_id HAVING count(*) > 1
+  UNION ALL
+  SELECT playlist_id, track_id, count(*) AS copies
+  FROM playlist_tracks
+  WHERE playlist_id > 150000
+  GROUP BY playlist_id, track_id HAVING count(*) > 1
+) AS grouped
 ORDER BY copies DESC, playlist_id;
 
 -- @R23

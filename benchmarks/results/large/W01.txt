@@ -1,0 +1,33 @@
+=== W01 run 1 ===
+Insert on streams  (cost=0.00..0.01 rows=0 width=0) (actual time=0.651..0.651 rows=0.00 loops=1)
+  Buffers: shared hit=163 read=13 dirtied=6
+  ->  Result  (cost=0.00..0.01 rows=1 width=98) (actual time=0.002..0.002 rows=1.00 loops=1)
+Planning:
+  Buffers: shared hit=3
+Planning Time: 0.031 ms
+Trigger for constraint streams_user_id_fkey: time=0.498 calls=1
+Trigger for constraint streams_track_id_fkey: time=0.220 calls=1
+Trigger for constraint streams_playlist_id_fkey: time=0.007 calls=1
+Execution Time: 1.387 ms
+=== W01 run 2 ===
+Insert on streams  (cost=0.00..0.01 rows=0 width=0) (actual time=0.181..0.182 rows=0.00 loops=1)
+  Buffers: shared hit=175 read=1 dirtied=1
+  ->  Result  (cost=0.00..0.01 rows=1 width=98) (actual time=0.002..0.002 rows=1.00 loops=1)
+Planning:
+  Buffers: shared hit=3
+Planning Time: 0.032 ms
+Trigger for constraint streams_user_id_fkey: time=0.332 calls=1
+Trigger for constraint streams_track_id_fkey: time=0.225 calls=1
+Trigger for constraint streams_playlist_id_fkey: time=0.007 calls=1
+Execution Time: 0.758 ms
+=== W01 run 3 ===
+Insert on streams  (cost=0.00..0.01 rows=0 width=0) (actual time=0.165..0.165 rows=0.00 loops=1)
+  Buffers: shared hit=176 dirtied=1
+  ->  Result  (cost=0.00..0.01 rows=1 width=98) (actual time=0.002..0.002 rows=1.00 loops=1)
+Planning:
+  Buffers: shared hit=3
+Planning Time: 0.029 ms
+Trigger for constraint streams_user_id_fkey: time=0.264 calls=1
+Trigger for constraint streams_track_id_fkey: time=0.215 calls=1
+Trigger for constraint streams_playlist_id_fkey: time=0.007 calls=1
+Execution Time: 0.662 ms

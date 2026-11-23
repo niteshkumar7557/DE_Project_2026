@@ -1,0 +1,33 @@
+=== R23 run 1 ===
+Limit  (cost=8741.38..8742.47 rows=25 width=28) (actual time=13.913..13.915 rows=25.00 loops=1)
+  Buffers: shared hit=2 read=1432
+  ->  Index Only Scan Backward using idx_streams_started_at on streams  (cost=0.43..218426.02 rows=4997756 width=28) (actual time=0.051..10.552 rows=200025.00 loops=1)
+        Heap Fetches: 67
+        Index Searches: 1
+        Buffers: shared hit=2 read=1432
+Planning:
+  Buffers: shared hit=225
+Planning Time: 0.366 ms
+Execution Time: 13.927 ms
+=== R23 run 2 ===
+Limit  (cost=8741.38..8742.47 rows=25 width=28) (actual time=11.925..11.927 rows=25.00 loops=1)
+  Buffers: shared hit=1434
+  ->  Index Only Scan Backward using idx_streams_started_at on streams  (cost=0.43..218426.02 rows=4997756 width=28) (actual time=0.027..8.499 rows=200025.00 loops=1)
+        Heap Fetches: 67
+        Index Searches: 1
+        Buffers: shared hit=1434
+Planning:
+  Buffers: shared hit=225
+Planning Time: 0.329 ms
+Execution Time: 11.938 ms
+=== R23 run 3 ===
+Limit  (cost=8741.38..8742.47 rows=25 width=28) (actual time=11.954..11.956 rows=25.00 loops=1)
+  Buffers: shared hit=1434
+  ->  Index Only Scan Backward using idx_streams_started_at on streams  (cost=0.43..218426.02 rows=4997756 width=28) (actual time=0.026..8.536 rows=200025.00 loops=1)
+        Heap Fetches: 67
+        Index Searches: 1
+        Buffers: shared hit=1434
+Planning:
+  Buffers: shared hit=225
+Planning Time: 0.288 ms
+Execution Time: 11.967 ms

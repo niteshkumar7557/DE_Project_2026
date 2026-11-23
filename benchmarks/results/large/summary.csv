@@ -1,0 +1,31 @@
+query_id,type,avg_ms,median_ms,min_ms,max_ms,scan_nodes
+R01,READ,1.228,0.563,0.545,2.575,Index Only Scan using idx_track_artists_artist_track on track_artists | Index Only Scan using idx_streams_track_started on streams | Index Scan using tracks_pkey on tracks
+R02,READ,0.102,0.048,0.036,0.221,Index Scan using idx_tracks_album_covering on tracks
+R03,READ,34.271,33.548,32.037,37.228,Bitmap Heap Scan on tracks | Bitmap Index Scan on idx_tracks_title_trgm
+R04,READ,0.162,0.068,0.055,0.363,Index Only Scan using idx_streams_user_started on streams | Index Scan using tracks_pkey on tracks
+R05,READ,0.671,0.155,0.153,1.705,Index Scan using playlist_tracks_pkey on playlist_tracks | Index Scan using tracks_pkey on tracks | Index Scan using track_artists_pkey on track_artists | Index Scan using artists_pkey on artists
+R06,READ,0.059,0.059,0.053,0.065,Index Scan using liked_tracks_pkey on liked_tracks | Index Scan using tracks_pkey on tracks
+R07,READ,95.708,91.160,90.512,105.453,Seq Scan on track_artists | Index Only Scan using idx_streams_started_at on streams
+R08,READ,2.663,1.938,1.852,4.199,Index Only Scan using idx_track_artists_artist_track on track_artists | Index Scan using tracks_pkey on tracks | Index Scan using idx_streams_track_started on streams
+R09,READ,0.411,0.088,0.086,1.059,Index Only Scan using idx_streams_user_started on streams | Index Scan using track_artists_pkey on track_artists | Index Scan using artists_pkey on artists
+R10,READ,81.316,81.507,79.991,82.451,Index Only Scan using idx_streams_started_at on streams
+R11,READ,0.482,0.068,0.065,1.312,Index Only Scan using artist_follows_pkey on artist_follows | Index Scan using idx_albums_artist_release on albums | Index Scan using artists_pkey on artists
+R12,READ,24.803,8.789,8.081,57.540,Index Only Scan using idx_streams_started_at on streams | Index Only Scan using idx_tracks_explicit on tracks | Index Scan using idx_users_user_country on users
+R13,READ,46.909,40.705,40.379,59.643,Seq Scan on playlists | Index Only Scan using idx_streams_playlist_id on streams
+R14,READ,91.435,91.405,91.128,91.772,Seq Scan on playlist_tracks | Index Only Scan using idx_playlists_collaborative on playlists
+R15,READ,16.673,2.792,2.773,44.453,Index Only Scan using idx_artist_follows_artist_user on artist_follows | Index Only Scan using artist_follows_pkey on artist_follows | Index Scan using artists_pkey on artists
+R16,READ,120.592,120.688,116.681,124.406,Seq Scan on track_artists | Index Only Scan using idx_streams_started_at on streams
+R17,READ,81.469,81.809,79.858,82.740,Index Only Scan using idx_streams_started_at on streams | Index Only Scan using idx_users_free on users
+R18,READ,137.569,136.252,131.087,145.368,Index Only Scan using idx_streams_platform_offline on streams
+R19,READ,995.238,971.002,897.749,1116.962,Seq Scan on artists | Index Only Scan using idx_track_artists_artist_track on track_artists | Index Scan using idx_streams_track_started on streams
+R20,READ,1782.170,1758.243,1735.716,1852.550,Seq Scan on streams | Seq Scan on users
+R21,READ,0.037,0.037,0.033,0.041,Index Scan using tracks_isrc_key on tracks | Index Scan using idx_albums_id_type on albums
+R22,READ,141.357,140.140,138.624,145.308,Index Only Scan using idx_playlist_tracks_playlist_track on playlist_tracks
+R23,READ,12.611,11.967,11.938,13.927,Index Only Scan using idx_streams_started_at on streams
+R24,READ,103.067,96.870,96.036,116.296,Seq Scan on tracks | Seq Scan on albums
+R25,READ,27.662,16.971,15.765,50.250,Bitmap Heap Scan on albums | Bitmap Index Scan on idx_albums_release_date | Index Scan using idx_tracks_album_covering on tracks | Index Scan using idx_streams_track_started on streams
+W01,WRITE,0.936,0.758,0.662,1.387,(no scan)
+W02,WRITE,0.857,0.746,0.650,1.174,(no scan)
+W03,WRITE,0.840,0.656,0.584,1.281,Index Scan using playlists_pkey on playlists | Index Only Scan using playlist_tracks_pkey on playlist_tracks
+W04,WRITE,977.088,957.390,934.387,1039.487,Index Scan using artists_pkey on artists | Seq Scan on track_artists | Seq Scan on artists | Index Only Scan using idx_streams_started_at on streams
+W05,WRITE,0.174,0.157,0.150,0.214,Index Scan using tracks_pkey on tracks | Index Scan using idx_tracks_album_covering on tracks | Index Scan using idx_playlist_tracks_track_id on playlist_tracks

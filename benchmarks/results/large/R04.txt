@@ -1,0 +1,54 @@
+=== R04 run 1 ===
+Limit  (cost=0.86..84.60 rows=9 width=33) (actual time=0.296..0.343 rows=6.00 loops=1)
+  Buffers: shared hit=22 read=10 dirtied=1
+  ->  Nested Loop  (cost=0.86..84.60 rows=9 width=33) (actual time=0.296..0.343 rows=6.00 loops=1)
+        Buffers: shared hit=22 read=10 dirtied=1
+        ->  Index Only Scan using idx_streams_user_started on streams s  (cost=0.43..8.59 rows=9 width=22) (actual time=0.285..0.296 rows=6.00 loops=1)
+              Index Cond: (user_id = 1038)
+              Heap Fetches: 3
+              Index Searches: 1
+              Buffers: shared hit=4 read=4 dirtied=1
+        ->  Index Scan using tracks_pkey on tracks t  (cost=0.43..8.45 rows=1 width=19) (actual time=0.007..0.007 rows=1.00 loops=6)
+              Index Cond: (track_id = s.track_id)
+              Index Searches: 6
+              Buffers: shared hit=18 read=6
+Planning:
+  Buffers: shared hit=463
+Planning Time: 0.719 ms
+Execution Time: 0.363 ms
+=== R04 run 2 ===
+Limit  (cost=0.86..84.60 rows=9 width=33) (actual time=0.015..0.040 rows=6.00 loops=1)
+  Buffers: shared hit=29
+  ->  Nested Loop  (cost=0.86..84.60 rows=9 width=33) (actual time=0.014..0.039 rows=6.00 loops=1)
+        Buffers: shared hit=29
+        ->  Index Only Scan using idx_streams_user_started on streams s  (cost=0.43..8.59 rows=9 width=22) (actual time=0.006..0.007 rows=6.00 loops=1)
+              Index Cond: (user_id = 1038)
+              Heap Fetches: 0
+              Index Searches: 1
+              Buffers: shared hit=5
+        ->  Index Scan using tracks_pkey on tracks t  (cost=0.43..8.45 rows=1 width=19) (actual time=0.005..0.005 rows=1.00 loops=6)
+              Index Cond: (track_id = s.track_id)
+              Index Searches: 6
+              Buffers: shared hit=24
+Planning:
+  Buffers: shared hit=463
+Planning Time: 0.601 ms
+Execution Time: 0.055 ms
+=== R04 run 3 ===
+Limit  (cost=0.86..84.60 rows=9 width=33) (actual time=0.017..0.048 rows=6.00 loops=1)
+  Buffers: shared hit=29
+  ->  Nested Loop  (cost=0.86..84.60 rows=9 width=33) (actual time=0.017..0.047 rows=6.00 loops=1)
+        Buffers: shared hit=29
+        ->  Index Only Scan using idx_streams_user_started on streams s  (cost=0.43..8.59 rows=9 width=22) (actual time=0.007..0.008 rows=6.00 loops=1)
+              Index Cond: (user_id = 1038)
+              Heap Fetches: 0
+              Index Searches: 1
+              Buffers: shared hit=5
+        ->  Index Scan using tracks_pkey on tracks t  (cost=0.43..8.45 rows=1 width=19) (actual time=0.006..0.006 rows=1.00 loops=6)
+              Index Cond: (track_id = s.track_id)
+              Index Searches: 6
+              Buffers: shared hit=24
+Planning:
+  Buffers: shared hit=463
+Planning Time: 0.730 ms
+Execution Time: 0.068 ms

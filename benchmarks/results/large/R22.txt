@@ -1,0 +1,171 @@
+=== R22 run 1 ===
+Gather Merge  (cost=89652.68..166889.64 rows=663169 width=16) (actual time=142.534..144.572 rows=36000.00 loops=1)
+  Workers Planned: 2
+  Workers Launched: 2
+  Buffers: shared hit=39 read=6575
+  ->  Sort  (cost=88652.65..89343.46 rows=276321 width=16) (actual time=96.470..96.695 rows=12000.00 loops=3)
+        Sort Key: (count(*)) DESC, playlist_tracks.playlist_id
+        Sort Method: quicksort  Memory: 1331kB
+        Buffers: shared hit=39 read=6575
+        Worker 0:  Sort Method: quicksort  Memory: 666kB
+        Worker 1:  Sort Method: quicksort  Memory: 666kB
+        ->  Parallel Append  (cost=0.43..58953.78 rows=276321 width=16) (actual time=0.098..95.416 rows=12000.00 loops=3)
+              Buffers: shared hit=11 read=6575
+              ->  GroupAggregate  (cost=0.43..29433.30 rows=165979 width=16) (actual time=0.105..72.139 rows=9000.00 loops=1)
+                    Group Key: playlist_tracks.playlist_id, playlist_tracks.track_id
+                    Filter: (count(*) > 1)
+                    Rows Removed by Filter: 582008
+                    Buffers: shared hit=4 read=1643
+                    ->  Index Only Scan using idx_playlist_tracks_playlist_track on playlist_tracks  (cost=0.43..18702.89 rows=600829 width=8) (actual time=0.057..23.790 rows=600008.00 loops=1)
+                          Index Cond: ((playlist_id > 100000) AND (playlist_id <= 150000))
+                          Heap Fetches: 1099
+                          Index Searches: 1
+                          Buffers: shared hit=4 read=1643
+              ->  GroupAggregate  (cost=0.43..29267.87 rows=165202 width=16) (actual time=0.094..73.282 rows=9000.00 loops=1)
+                    Group Key: playlist_tracks_1.playlist_id, playlist_tracks_1.track_id
+                    Filter: (count(*) > 1)
+                    Rows Removed by Filter: 581996
+                    Buffers: shared hit=4 read=1643
+                    ->  Index Only Scan using idx_playlist_tracks_playlist_track on playlist_tracks playlist_tracks_1  (cost=0.43..18592.85 rows=597327 width=8) (actual time=0.049..24.204 rows=599996.00 loops=1)
+                          Index Cond: ((playlist_id > 50000) AND (playlist_id <= 100000))
+                          Heap Fetches: 1099
+                          Index Searches: 1
+                          Buffers: shared hit=4 read=1643
+              ->  GroupAggregate  (cost=0.43..28304.31 rows=167843 width=16) (actual time=0.070..67.760 rows=9000.00 loops=1)
+                    Group Key: playlist_tracks_2.playlist_id, playlist_tracks_2.track_id
+                    Filter: (count(*) > 1)
+                    Rows Removed by Filter: 582001
+                    Buffers: shared hit=3 read=1643
+                    ->  Index Only Scan using idx_playlist_tracks_playlist_track on playlist_tracks playlist_tracks_2  (cost=0.43..17440.64 rows=609276 width=8) (actual time=0.015..23.059 rows=600001.00 loops=1)
+                          Index Cond: (playlist_id <= 50000)
+                          Heap Fetches: 1256
+                          Index Searches: 1
+                          Buffers: shared hit=3 read=1643
+              ->  GroupAggregate  (cost=0.43..27564.16 rows=164145 width=16) (actual time=0.094..71.857 rows=9000.00 loops=1)
+                    Group Key: playlist_tracks_3.playlist_id, playlist_tracks_3.track_id
+                    Filter: (count(*) > 1)
+                    Rows Removed by Filter: 582003
+                    Buffers: shared read=1646
+                    ->  Index Only Scan using idx_playlist_tracks_playlist_track on playlist_tracks playlist_tracks_3  (cost=0.43..16964.39 rows=592576 width=8) (actual time=0.045..24.126 rows=600003.00 loops=1)
+                          Index Cond: (playlist_id > 150000)
+                          Heap Fetches: 1205
+                          Index Searches: 1
+                          Buffers: shared read=1646
+Planning:
+  Buffers: shared hit=125 read=4
+Planning Time: 0.333 ms
+Execution Time: 145.308 ms
+=== R22 run 2 ===
+Gather Merge  (cost=89652.68..166889.64 rows=663169 width=16) (actual time=136.051..137.892 rows=36000.00 loops=1)
+  Workers Planned: 2
+  Workers Launched: 2
+  Buffers: shared hit=6614
+  ->  Sort  (cost=88652.65..89343.46 rows=276321 width=16) (actual time=93.263..93.485 rows=12000.00 loops=3)
+        Sort Key: (count(*)) DESC, playlist_tracks.playlist_id
+        Sort Method: quicksort  Memory: 1331kB
+        Buffers: shared hit=6614
+        Worker 0:  Sort Method: quicksort  Memory: 666kB
+        Worker 1:  Sort Method: quicksort  Memory: 666kB
+        ->  Parallel Append  (cost=0.43..58953.78 rows=276321 width=16) (actual time=0.074..92.284 rows=12000.00 loops=3)
+              Buffers: shared hit=6586
+              ->  GroupAggregate  (cost=0.43..29433.30 rows=165979 width=16) (actual time=0.080..69.573 rows=9000.00 loops=1)
+                    Group Key: playlist_tracks.playlist_id, playlist_tracks.track_id
+                    Filter: (count(*) > 1)
+                    Rows Removed by Filter: 582008
+                    Buffers: shared hit=1647
+                    ->  Index Only Scan using idx_playlist_tracks_playlist_track on playlist_tracks  (cost=0.43..18702.89 rows=600829 width=8) (actual time=0.030..21.173 rows=600008.00 loops=1)
+                          Index Cond: ((playlist_id > 100000) AND (playlist_id <= 150000))
+                          Heap Fetches: 1099
+                          Index Searches: 1
+                          Buffers: shared hit=1647
+              ->  GroupAggregate  (cost=0.43..29267.87 rows=165202 width=16) (actual time=0.071..72.864 rows=9000.00 loops=1)
+                    Group Key: playlist_tracks_1.playlist_id, playlist_tracks_1.track_id
+                    Filter: (count(*) > 1)
+                    Rows Removed by Filter: 581996
+                    Buffers: shared hit=1647
+                    ->  Index Only Scan using idx_playlist_tracks_playlist_track on playlist_tracks playlist_tracks_1  (cost=0.43..18592.85 rows=597327 width=8) (actual time=0.027..23.453 rows=599996.00 loops=1)
+                          Index Cond: ((playlist_id > 50000) AND (playlist_id <= 100000))
+                          Heap Fetches: 1099
+                          Index Searches: 1
+                          Buffers: shared hit=1647
+              ->  GroupAggregate  (cost=0.43..28304.31 rows=167843 width=16) (actual time=0.064..64.569 rows=9000.00 loops=1)
+                    Group Key: playlist_tracks_2.playlist_id, playlist_tracks_2.track_id
+                    Filter: (count(*) > 1)
+                    Rows Removed by Filter: 582001
+                    Buffers: shared hit=1646
+                    ->  Index Only Scan using idx_playlist_tracks_playlist_track on playlist_tracks playlist_tracks_2  (cost=0.43..17440.64 rows=609276 width=8) (actual time=0.017..20.745 rows=600001.00 loops=1)
+                          Index Cond: (playlist_id <= 50000)
+                          Heap Fetches: 1256
+                          Index Searches: 1
+                          Buffers: shared hit=1646
+              ->  GroupAggregate  (cost=0.43..27564.16 rows=164145 width=16) (actual time=0.070..68.657 rows=9000.00 loops=1)
+                    Group Key: playlist_tracks_3.playlist_id, playlist_tracks_3.track_id
+                    Filter: (count(*) > 1)
+                    Rows Removed by Filter: 582003
+                    Buffers: shared hit=1646
+                    ->  Index Only Scan using idx_playlist_tracks_playlist_track on playlist_tracks playlist_tracks_3  (cost=0.43..16964.39 rows=592576 width=8) (actual time=0.030..23.292 rows=600003.00 loops=1)
+                          Index Cond: (playlist_id > 150000)
+                          Heap Fetches: 1205
+                          Index Searches: 1
+                          Buffers: shared hit=1646
+Planning:
+  Buffers: shared hit=129
+Planning Time: 0.345 ms
+Execution Time: 138.624 ms
+=== R22 run 3 ===
+Gather Merge  (cost=89652.68..166889.64 rows=663169 width=16) (actual time=137.289..139.417 rows=36000.00 loops=1)
+  Workers Planned: 2
+  Workers Launched: 2
+  Buffers: shared hit=6614
+  ->  Sort  (cost=88652.65..89343.46 rows=276321 width=16) (actual time=95.349..95.574 rows=12000.00 loops=3)
+        Sort Key: (count(*)) DESC, playlist_tracks.playlist_id
+        Sort Method: quicksort  Memory: 1331kB
+        Buffers: shared hit=6614
+        Worker 0:  Sort Method: quicksort  Memory: 666kB
+        Worker 1:  Sort Method: quicksort  Memory: 666kB
+        ->  Parallel Append  (cost=0.43..58953.78 rows=276321 width=16) (actual time=0.077..94.333 rows=12000.00 loops=3)
+              Buffers: shared hit=6586
+              ->  GroupAggregate  (cost=0.43..29433.30 rows=165979 width=16) (actual time=0.076..73.347 rows=9000.00 loops=1)
+                    Group Key: playlist_tracks.playlist_id, playlist_tracks.track_id
+                    Filter: (count(*) > 1)
+                    Rows Removed by Filter: 582008
+                    Buffers: shared hit=1647
+                    ->  Index Only Scan using idx_playlist_tracks_playlist_track on playlist_tracks  (cost=0.43..18702.89 rows=600829 width=8) (actual time=0.030..23.648 rows=600008.00 loops=1)
+                          Index Cond: ((playlist_id > 100000) AND (playlist_id <= 150000))
+                          Heap Fetches: 1099
+                          Index Searches: 1
+                          Buffers: shared hit=1647
+              ->  GroupAggregate  (cost=0.43..29267.87 rows=165202 width=16) (actual time=0.076..74.046 rows=9000.00 loops=1)
+                    Group Key: playlist_tracks_1.playlist_id, playlist_tracks_1.track_id
+                    Filter: (count(*) > 1)
+                    Rows Removed by Filter: 581996
+                    Buffers: shared hit=1647
+                    ->  Index Only Scan using idx_playlist_tracks_playlist_track on playlist_tracks playlist_tracks_1  (cost=0.43..18592.85 rows=597327 width=8) (actual time=0.028..23.174 rows=599996.00 loops=1)
+                          Index Cond: ((playlist_id > 50000) AND (playlist_id <= 100000))
+                          Heap Fetches: 1099
+                          Index Searches: 1
+                          Buffers: shared hit=1647
+              ->  GroupAggregate  (cost=0.43..28304.31 rows=167843 width=16) (actual time=0.070..68.472 rows=9000.00 loops=1)
+                    Group Key: playlist_tracks_2.playlist_id, playlist_tracks_2.track_id
+                    Filter: (count(*) > 1)
+                    Rows Removed by Filter: 582001
+                    Buffers: shared hit=1646
+                    ->  Index Only Scan using idx_playlist_tracks_playlist_track on playlist_tracks playlist_tracks_2  (cost=0.43..17440.64 rows=609276 width=8) (actual time=0.023..23.364 rows=600001.00 loops=1)
+                          Index Cond: (playlist_id <= 50000)
+                          Heap Fetches: 1256
+                          Index Searches: 1
+                          Buffers: shared hit=1646
+              ->  GroupAggregate  (cost=0.43..27564.16 rows=164145 width=16) (actual time=0.080..65.908 rows=9000.00 loops=1)
+                    Group Key: playlist_tracks_3.playlist_id, playlist_tracks_3.track_id
+                    Filter: (count(*) > 1)
+                    Rows Removed by Filter: 582003
+                    Buffers: shared hit=1646
+                    ->  Index Only Scan using idx_playlist_tracks_playlist_track on playlist_tracks playlist_tracks_3  (cost=0.43..16964.39 rows=592576 width=8) (actual time=0.039..21.666 rows=600003.00 loops=1)
+                          Index Cond: (playlist_id > 150000)
+                          Heap Fetches: 1205
+                          Index Searches: 1
+                          Buffers: shared hit=1646
+Planning:
+  Buffers: shared hit=129
+Planning Time: 0.346 ms
+Execution Time: 140.140 ms

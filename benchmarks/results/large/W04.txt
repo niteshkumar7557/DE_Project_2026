@@ -1,0 +1,131 @@
+=== W04 run 1 ===
+Update on artists ar  (cost=259504.06..272671.97 rows=0 width=0) (actual time=929.745..929.747 rows=0.00 loops=1)
+  Buffers: shared hit=423378 read=9924 dirtied=1494 written=580, temp read=8849 written=8868
+  ->  Hash Join  (cost=259504.06..272671.97 rows=60000 width=46) (actual time=623.231..751.891 rows=60000.00 loops=1)
+        Hash Cond: (s.artist_id = ar.artist_id)
+        Buffers: shared hit=2019 read=9593, temp read=8849 written=8868
+        ->  Subquery Scan on s  (cost=257573.06..270433.46 rows=60000 width=48) (actual time=618.313..735.876 rows=60000.00 loops=1)
+              Buffers: shared hit=2019 read=9012, temp read=8849 written=8868
+              ->  GroupAggregate  (cost=257573.06..269833.46 rows=60000 width=12) (actual time=618.304..731.715 rows=60000.00 loops=1)
+                    Group Key: a.artist_id
+                    Buffers: shared hit=2019 read=9012, temp read=8849 written=8868
+                    ->  Sort  (cost=257573.06..261459.86 rows=1554720 width=8) (actual time=618.099..675.966 rows=1593947.00 loops=1)
+                          Sort Key: a.artist_id, st.user_id
+                          Sort Method: external merge  Disk: 23064kB
+                          Buffers: shared hit=2019 read=9012, temp read=8849 written=8868
+                          ->  Hash Left Join  (cost=18212.78..76424.91 rows=1554720 width=8) (actual time=30.013..385.281 rows=1593947.00 loops=1)
+                                Hash Cond: (ta.track_id = st.track_id)
+                                Buffers: shared hit=2016 read=9012, temp read=3092 written=3092
+                                ->  Hash Right Join  (cost=1931.00..30167.63 rows=1554720 width=8) (actual time=3.653..150.201 rows=1554720.00 loops=1)
+                                      Hash Cond: (ta.artist_id = a.artist_id)
+                                      Buffers: shared hit=581 read=8608
+                                      ->  Seq Scan on track_artists ta  (cost=0.00..24155.20 rows=1554720 width=8) (actual time=0.021..33.689 rows=1554720.00 loops=1)
+                                            Buffers: shared read=8608
+                                      ->  Hash  (cost=1181.00..1181.00 rows=60000 width=4) (actual time=3.600..3.601 rows=60000.00 loops=1)
+                                            Buckets: 65536  Batches: 1  Memory Usage: 2622kB
+                                            Buffers: shared hit=581
+                                            ->  Seq Scan on artists a  (cost=0.00..1181.00 rows=60000 width=4) (actual time=0.002..1.672 rows=60000.00 loops=1)
+                                                  Buffers: shared hit=581
+                                ->  Hash  (cost=12032.37..12032.37 rows=258993 width=8) (actual time=26.251..26.252 rows=256410.00 loops=1)
+                                      Buckets: 262144  Batches: 2  Memory Usage: 7060kB
+                                      Buffers: shared hit=1435 read=404, temp written=437
+                                      ->  Index Only Scan using idx_streams_started_at on streams st  (cost=0.43..12032.37 rows=258993 width=8) (actual time=0.012..12.605 rows=256410.00 loops=1)
+                                            Index Cond: (started_at >= '2026-06-03 00:00:00+05:30'::timestamp with time zone)
+                                            Heap Fetches: 70
+                                            Index Searches: 1
+                                            Buffers: shared hit=1435 read=404
+        ->  Hash  (cost=1181.00..1181.00 rows=60000 width=10) (actual time=4.889..4.889 rows=60000.00 loops=1)
+              Buckets: 65536  Batches: 1  Memory Usage: 3091kB
+              Buffers: shared read=581
+              ->  Seq Scan on artists ar  (cost=0.00..1181.00 rows=60000 width=10) (actual time=0.024..2.274 rows=60000.00 loops=1)
+                    Buffers: shared read=581
+Planning:
+  Buffers: shared hit=346 read=18
+Planning Time: 0.868 ms
+Execution Time: 934.387 ms
+=== W04 run 2 ===
+Update on artists ar  (cost=259500.89..279943.88 rows=0 width=0) (actual time=953.434..953.436 rows=0.00 loops=1)
+  Buffers: shared hit=583505 read=8514 dirtied=580 written=580, temp read=8849 written=8868
+  ->  Merge Join  (cost=259500.89..279943.88 rows=119897 width=46) (actual time=619.264..750.638 rows=60000.00 loops=1)
+        Merge Cond: (ar.artist_id = s.artist_id)
+        Buffers: shared hit=123630 read=8514, temp read=8849 written=8868
+        ->  Index Scan using artists_pkey on artists ar  (cost=0.29..4286.75 rows=119897 width=10) (actual time=0.002..10.669 rows=60000.00 loops=1)
+              Index Searches: 1
+              Buffers: shared hit=120538
+        ->  Subquery Scan on s  (cost=259500.59..273558.93 rows=119897 width=48) (actual time=619.260..734.102 rows=60000.00 loops=1)
+              Buffers: shared hit=3092 read=8514, temp read=8849 written=8868
+              ->  GroupAggregate  (cost=259500.59..272359.96 rows=119897 width=12) (actual time=619.251..730.019 rows=60000.00 loops=1)
+                    Group Key: a.artist_id
+                    Buffers: shared hit=3092 read=8514, temp read=8849 written=8868
+                    ->  Sort  (cost=259500.59..263387.39 rows=1554720 width=8) (actual time=619.049..676.043 rows=1593947.00 loops=1)
+                          Sort Key: a.artist_id, st.user_id
+                          Sort Method: external merge  Disk: 23064kB
+                          Buffers: shared hit=3092 read=8514, temp read=8849 written=8868
+                          ->  Hash Left Join  (cost=20140.47..78352.45 rows=1554720 width=8) (actual time=34.853..382.540 rows=1593947.00 loops=1)
+                                Hash Cond: (ta.track_id = st.track_id)
+                                Buffers: shared hit=3092 read=8514, temp read=3092 written=3092
+                                ->  Hash Right Join  (cost=3858.68..32095.17 rows=1554720 width=8) (actual time=6.142..156.053 rows=1554720.00 loops=1)
+                                      Hash Cond: (ta.artist_id = a.artist_id)
+                                      Buffers: shared hit=1255 read=8514
+                                      ->  Seq Scan on track_artists ta  (cost=0.00..24155.20 rows=1554720 width=8) (actual time=0.036..33.966 rows=1554720.00 loops=1)
+                                            Buffers: shared hit=94 read=8514
+                                      ->  Hash  (cost=2359.97..2359.97 rows=119897 width=4) (actual time=6.041..6.041 rows=60000.00 loops=1)
+                                            Buckets: 131072  Batches: 1  Memory Usage: 3134kB
+                                            Buffers: shared hit=1161
+                                            ->  Seq Scan on artists a  (cost=0.00..2359.97 rows=119897 width=4) (actual time=0.002..3.846 rows=60000.00 loops=1)
+                                                  Buffers: shared hit=1161
+                                ->  Hash  (cost=12032.37..12032.37 rows=258993 width=8) (actual time=28.590..28.590 rows=256410.00 loops=1)
+                                      Buckets: 262144  Batches: 2  Memory Usage: 7060kB
+                                      Buffers: shared hit=1837, temp written=437
+                                      ->  Index Only Scan using idx_streams_started_at on streams st  (cost=0.43..12032.37 rows=258993 width=8) (actual time=0.011..12.467 rows=256410.00 loops=1)
+                                            Index Cond: (started_at >= '2026-06-03 00:00:00+05:30'::timestamp with time zone)
+                                            Heap Fetches: 67
+                                            Index Searches: 1
+                                            Buffers: shared hit=1837
+Planning:
+  Buffers: shared hit=367
+Planning Time: 0.706 ms
+Execution Time: 957.390 ms
+=== W04 run 3 ===
+Update on artists ar  (cost=274982.50..299150.04 rows=0 width=0) (actual time=1035.626..1035.628 rows=0.00 loops=1)
+  Buffers: shared hit=588534 read=8420 dirtied=580 written=580, temp read=11548 written=11567
+  ->  Merge Join  (cost=274982.50..299150.04 rows=179793 width=46) (actual time=727.348..860.122 rows=60000.00 loops=1)
+        Merge Cond: (ar.artist_id = s.artist_id)
+        Buffers: shared hit=128498 read=8420, temp read=11548 written=11567
+        ->  Index Scan using artists_pkey on artists ar  (cost=0.29..5765.19 rows=179793 width=10) (actual time=0.002..11.218 rows=60000.00 loops=1)
+              Index Searches: 1
+              Buffers: shared hit=124732
+        ->  Subquery Scan on s  (cost=274982.21..290238.47 rows=179793 width=48) (actual time=727.343..843.009 rows=60000.00 loops=1)
+              Buffers: shared hit=3766 read=8420, temp read=11548 written=11567
+              ->  GroupAggregate  (cost=274982.21..288440.54 rows=179793 width=12) (actual time=727.326..838.887 rows=60000.00 loops=1)
+                    Group Key: a.artist_id
+                    Buffers: shared hit=3766 read=8420, temp read=11548 written=11567
+                    ->  Sort  (cost=274982.21..278869.01 rows=1554720 width=8) (actual time=727.146..783.781 rows=1593947.00 loops=1)
+                          Sort Key: a.artist_id, st.user_id
+                          Sort Method: external merge  Disk: 23064kB
+                          Buffers: shared hit=3766 read=8420, temp read=11548 written=11567
+                          ->  Hash Left Join  (cost=22771.13..93834.07 rows=1554720 width=8) (actual time=32.591..486.131 rows=1593947.00 loops=1)
+                                Hash Cond: (ta.track_id = st.track_id)
+                                Buffers: shared hit=3766 read=8420, temp read=5792 written=5792
+                                ->  Hash Right Join  (cost=6489.34..47576.78 rows=1554720 width=8) (actual time=7.588..245.933 rows=1554720.00 loops=1)
+                                      Hash Cond: (ta.artist_id = a.artist_id)
+                                      Buffers: shared hit=1929 read=8420, temp read=2700 written=2700
+                                      ->  Seq Scan on track_artists ta  (cost=0.00..24155.20 rows=1554720 width=8) (actual time=0.040..54.263 rows=1554720.00 loops=1)
+                                            Buffers: shared hit=188 read=8420
+                                      ->  Hash  (cost=3538.93..3538.93 rows=179793 width=4) (actual time=7.428..7.429 rows=60000.00 loops=1)
+                                            Buckets: 262144  Batches: 2  Memory Usage: 3109kB
+                                            Buffers: shared hit=1741, temp written=87
+                                            ->  Seq Scan on artists a  (cost=0.00..3538.93 rows=179793 width=4) (actual time=0.002..4.293 rows=60000.00 loops=1)
+                                                  Buffers: shared hit=1741
+                                ->  Hash  (cost=12032.37..12032.37 rows=258993 width=8) (actual time=24.892..24.892 rows=256410.00 loops=1)
+                                      Buckets: 262144  Batches: 2  Memory Usage: 7060kB
+                                      Buffers: shared hit=1837, temp written=437
+                                      ->  Index Only Scan using idx_streams_started_at on streams st  (cost=0.43..12032.37 rows=258993 width=8) (actual time=0.011..11.836 rows=256410.00 loops=1)
+                                            Index Cond: (started_at >= '2026-06-03 00:00:00+05:30'::timestamp with time zone)
+                                            Heap Fetches: 67
+                                            Index Searches: 1
+                                            Buffers: shared hit=1837
+Planning:
+  Buffers: shared hit=367
+Planning Time: 0.707 ms
+Execution Time: 1039.487 ms

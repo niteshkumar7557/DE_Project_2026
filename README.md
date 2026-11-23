@@ -312,7 +312,9 @@ Also include:
 
 Your optimizations worked on 250,000 streams. Next year the business expects **20× the volume**.
 
-By **Thu 19 Nov 2026**, faculty will release **`large_data.zip`**: the same 10 CSV files with about **20× the rows** (≈ 5,000,000 streams, ≈ 2,400,000 playlist tracks, ≈ 1,356,000 tracks, ≈ 600,000 users). Until then, work on the design part of the report.
+Faculty published **`large_data.zip`** with the same 10 CSV files and about **20× the rows** (5,000,000 streams, 2,400,008 playlist tracks, 1,360,381 tracks, 600,000 users). [Download the Phase 5 dataset](https://github.com/edusatyaki/DBMS-Spotify-Music-Streaming/releases/tag/large-data).
+
+The [Phase 5 scalability report](docs/05_scalability_report.md) includes the run commands, measured results, and partitioning experiment.
 
 ### 5.1 What to do with the large dataset
 1. Create a new database. Run **your** `01_schema.sql`, load `large_data/` with your load script (change the folder name only), then run **your** `05_indexes.sql` and `ANALYZE`.

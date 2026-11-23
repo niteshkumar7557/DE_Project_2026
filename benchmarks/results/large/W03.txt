@@ -1,0 +1,81 @@
+=== W03 run 1 ===
+Insert on playlist_tracks  (cost=9.46..9.48 rows=0 width=0) (actual time=0.524..0.524 rows=0.00 loops=1)
+  Buffers: shared hit=11 read=13 dirtied=4
+  ->  Subquery Scan on "*SELECT*"  (cost=9.46..9.48 rows=1 width=24) (actual time=0.151..0.151 rows=1.00 loops=1)
+        Buffers: shared hit=1 read=7
+        ->  Result  (cost=9.46..9.47 rows=1 width=48) (actual time=0.151..0.151 rows=1.00 loops=1)
+              Buffers: shared hit=1 read=7
+              InitPlan 1
+                ->  Index Scan using playlists_pkey on playlists  (cost=0.42..8.44 rows=1 width=4) (actual time=0.015..0.015 rows=1.00 loops=1)
+                      Index Cond: (playlist_id = 501)
+                      Index Searches: 1
+                      Buffers: shared read=4
+              InitPlan 2
+                ->  Limit  (cost=0.43..1.02 rows=1 width=4) (actual time=0.134..0.134 rows=1.00 loops=1)
+                      Buffers: shared hit=1 read=3
+                      ->  Index Only Scan Backward using playlist_tracks_pkey on playlist_tracks playlist_tracks_1  (cost=0.43..8.68 rows=14 width=4) (actual time=0.133..0.133 rows=1.00 loops=1)
+                            Index Cond: (playlist_id = 501)
+                            Heap Fetches: 0
+                            Index Searches: 1
+                            Buffers: shared hit=1 read=3
+Planning:
+  Buffers: shared hit=148 read=6
+Planning Time: 0.547 ms
+Trigger for constraint playlist_tracks_playlist_id_fkey: time=0.108 calls=1
+Trigger for constraint playlist_tracks_track_id_fkey: time=0.282 calls=1
+Trigger for constraint playlist_tracks_added_by_user_id_fkey: time=0.338 calls=1
+Execution Time: 1.281 ms
+=== W03 run 2 ===
+Insert on playlist_tracks  (cost=9.46..9.48 rows=0 width=0) (actual time=0.130..0.131 rows=0.00 loops=1)
+  Buffers: shared hit=25 read=1 dirtied=1
+  ->  Subquery Scan on "*SELECT*"  (cost=9.46..9.48 rows=1 width=24) (actual time=0.063..0.064 rows=1.00 loops=1)
+        Buffers: shared hit=9
+        ->  Result  (cost=9.46..9.47 rows=1 width=48) (actual time=0.063..0.063 rows=1.00 loops=1)
+              Buffers: shared hit=9
+              InitPlan 1
+                ->  Index Scan using playlists_pkey on playlists  (cost=0.42..8.44 rows=1 width=4) (actual time=0.015..0.015 rows=1.00 loops=1)
+                      Index Cond: (playlist_id = 501)
+                      Index Searches: 1
+                      Buffers: shared hit=4
+              InitPlan 2
+                ->  Limit  (cost=0.43..1.02 rows=1 width=4) (actual time=0.047..0.047 rows=1.00 loops=1)
+                      Buffers: shared hit=5
+                      ->  Index Only Scan Backward using playlist_tracks_pkey on playlist_tracks playlist_tracks_1  (cost=0.43..8.68 rows=14 width=4) (actual time=0.046..0.046 rows=1.00 loops=1)
+                            Index Cond: (playlist_id = 501)
+                            Heap Fetches: 1
+                            Index Searches: 1
+                            Buffers: shared hit=5
+Planning:
+  Buffers: shared hit=154
+Planning Time: 0.347 ms
+Trigger for constraint playlist_tracks_playlist_id_fkey: time=0.094 calls=1
+Trigger for constraint playlist_tracks_track_id_fkey: time=0.242 calls=1
+Trigger for constraint playlist_tracks_added_by_user_id_fkey: time=0.161 calls=1
+Execution Time: 0.656 ms
+=== W03 run 3 ===
+Insert on playlist_tracks  (cost=9.46..9.48 rows=0 width=0) (actual time=0.097..0.097 rows=0.00 loops=1)
+  Buffers: shared hit=25 read=1 dirtied=1
+  ->  Subquery Scan on "*SELECT*"  (cost=9.46..9.48 rows=1 width=24) (actual time=0.035..0.036 rows=1.00 loops=1)
+        Buffers: shared hit=9
+        ->  Result  (cost=9.46..9.47 rows=1 width=48) (actual time=0.035..0.035 rows=1.00 loops=1)
+              Buffers: shared hit=9
+              InitPlan 1
+                ->  Index Scan using playlists_pkey on playlists  (cost=0.42..8.44 rows=1 width=4) (actual time=0.006..0.006 rows=1.00 loops=1)
+                      Index Cond: (playlist_id = 501)
+                      Index Searches: 1
+                      Buffers: shared hit=4
+              InitPlan 2
+                ->  Limit  (cost=0.43..1.02 rows=1 width=4) (actual time=0.027..0.027 rows=1.00 loops=1)
+                      Buffers: shared hit=5
+                      ->  Index Only Scan Backward using playlist_tracks_pkey on playlist_tracks playlist_tracks_1  (cost=0.43..8.68 rows=14 width=4) (actual time=0.027..0.027 rows=1.00 loops=1)
+                            Index Cond: (playlist_id = 501)
+                            Heap Fetches: 1
+                            Index Searches: 1
+                            Buffers: shared hit=5
+Planning:
+  Buffers: shared hit=154
+Planning Time: 0.288 ms
+Trigger for constraint playlist_tracks_playlist_id_fkey: time=0.078 calls=1
+Trigger for constraint playlist_tracks_track_id_fkey: time=0.215 calls=1
+Trigger for constraint playlist_tracks_added_by_user_id_fkey: time=0.168 calls=1
+Execution Time: 0.584 ms

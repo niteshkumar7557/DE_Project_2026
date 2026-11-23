@@ -1,0 +1,54 @@
+=== R22 run 1 ===
+Sort  (cost=128751.56..129578.07 rows=330601 width=16) (actual time=256.314..256.974 rows=36000.00 loops=1)
+  Sort Key: (count(*)) DESC, playlist_id
+  Sort Method: quicksort  Memory: 2662kB
+  Buffers: shared hit=6 read=6542 written=269
+  ->  GroupAggregate  (cost=0.43..92791.66 rows=330601 width=16) (actual time=0.300..254.531 rows=36000.00 loops=1)
+        Group Key: playlist_id, track_id
+        Filter: (count(*) > 1)
+        Rows Removed by Filter: 2328008
+        Buffers: shared read=6542 written=269
+        ->  Index Only Scan using idx_playlist_tracks_playlist_track on playlist_tracks  (cost=0.43..62394.05 rows=2400008 width=8) (actual time=0.249..91.850 rows=2400008.00 loops=1)
+              Heap Fetches: 0
+              Index Searches: 1
+              Buffers: shared read=6542 written=269
+Planning:
+  Buffers: shared hit=119 read=4
+Planning Time: 0.259 ms
+Execution Time: 257.629 ms
+=== R22 run 2 ===
+Sort  (cost=128751.56..129578.07 rows=330601 width=16) (actual time=247.250..247.900 rows=36000.00 loops=1)
+  Sort Key: (count(*)) DESC, playlist_id
+  Sort Method: quicksort  Memory: 2662kB
+  Buffers: shared hit=6548
+  ->  GroupAggregate  (cost=0.43..92791.66 rows=330601 width=16) (actual time=0.073..245.545 rows=36000.00 loops=1)
+        Group Key: playlist_id, track_id
+        Filter: (count(*) > 1)
+        Rows Removed by Filter: 2328008
+        Buffers: shared hit=6542
+        ->  Index Only Scan using idx_playlist_tracks_playlist_track on playlist_tracks  (cost=0.43..62394.05 rows=2400008 width=8) (actual time=0.027..79.413 rows=2400008.00 loops=1)
+              Heap Fetches: 0
+              Index Searches: 1
+              Buffers: shared hit=6542
+Planning:
+  Buffers: shared hit=123
+Planning Time: 0.221 ms
+Execution Time: 248.538 ms
+=== R22 run 3 ===
+Sort  (cost=128751.56..129578.07 rows=330601 width=16) (actual time=242.990..243.657 rows=36000.00 loops=1)
+  Sort Key: (count(*)) DESC, playlist_id
+  Sort Method: quicksort  Memory: 2662kB
+  Buffers: shared hit=6548
+  ->  GroupAggregate  (cost=0.43..92791.66 rows=330601 width=16) (actual time=0.084..241.312 rows=36000.00 loops=1)
+        Group Key: playlist_id, track_id
+        Filter: (count(*) > 1)
+        Rows Removed by Filter: 2328008
+        Buffers: shared hit=6542
+        ->  Index Only Scan using idx_playlist_tracks_playlist_track on playlist_tracks  (cost=0.43..62394.05 rows=2400008 width=8) (actual time=0.036..77.821 rows=2400008.00 loops=1)
+              Heap Fetches: 0
+              Index Searches: 1
+              Buffers: shared hit=6542
+Planning:
+  Buffers: shared hit=123
+Planning Time: 0.276 ms
+Execution Time: 244.320 ms

@@ -1,0 +1,114 @@
+=== R24 run 1 ===
+Sort  (cost=33106.43..33106.44 rows=4 width=78) (actual time=95.080..95.986 rows=4.00 loops=1)
+  Sort Key: (count(*)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=19 read=16104
+  ->  Finalize GroupAggregate  (cost=33105.01..33106.39 rows=4 width=78) (actual time=95.065..95.974 rows=4.00 loops=1)
+        Group Key: a.album_type
+        Buffers: shared hit=16 read=16104
+        ->  Gather Merge  (cost=33105.01..33106.17 rows=10 width=54) (actual time=95.056..95.964 rows=12.00 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              Buffers: shared hit=16 read=16104
+              ->  Sort  (cost=32104.99..32105.00 rows=4 width=54) (actual time=93.500..93.500 rows=4.00 loops=3)
+                    Sort Key: a.album_type
+                    Sort Method: quicksort  Memory: 25kB
+                    Buffers: shared hit=16 read=16104
+                    Worker 0:  Sort Method: quicksort  Memory: 25kB
+                    Worker 1:  Sort Method: quicksort  Memory: 25kB
+                    ->  Partial HashAggregate  (cost=32104.91..32104.95 rows=4 width=54) (actual time=93.483..93.484 rows=4.00 loops=3)
+                          Group Key: a.album_type
+                          Batches: 1  Memory Usage: 32kB
+                          Buffers: shared read=16104
+                          Worker 0:  Batches: 1  Memory Usage: 32kB
+                          Worker 1:  Batches: 1  Memory Usage: 32kB
+                          ->  Parallel Hash Join  (cost=5888.46..26436.66 rows=566825 width=11) (actual time=9.736..62.142 rows=453460.33 loops=3)
+                                Hash Cond: (t.album_id = a.album_id)
+                                Buffers: shared read=16104
+                                ->  Parallel Seq Scan on tracks t  (cost=0.00..19060.25 rows=566825 width=9) (actual time=0.050..11.295 rows=453460.33 loops=3)
+                                      Buffers: shared read=13392
+                                ->  Parallel Hash  (cost=4123.76..4123.76 rows=141176 width=10) (actual time=9.610..9.611 rows=80000.00 loops=3)
+                                      Buckets: 262144  Batches: 1  Memory Usage: 12992kB
+                                      Buffers: shared read=2712
+                                      ->  Parallel Seq Scan on albums a  (cost=0.00..4123.76 rows=141176 width=10) (actual time=0.031..4.147 rows=80000.00 loops=3)
+                                            Buffers: shared read=2712
+Planning:
+  Buffers: shared hit=426 read=4
+Planning Time: 0.668 ms
+Execution Time: 96.036 ms
+=== R24 run 2 ===
+Sort  (cost=33106.43..33106.44 rows=4 width=78) (actual time=95.822..96.820 rows=4.00 loops=1)
+  Sort Key: (count(*)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=3013 read=13110
+  ->  Finalize GroupAggregate  (cost=33105.01..33106.39 rows=4 width=78) (actual time=95.813..96.815 rows=4.00 loops=1)
+        Group Key: a.album_type
+        Buffers: shared hit=3010 read=13110
+        ->  Gather Merge  (cost=33105.01..33106.17 rows=10 width=54) (actual time=95.799..96.799 rows=12.00 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              Buffers: shared hit=3010 read=13110
+              ->  Sort  (cost=32104.99..32105.00 rows=4 width=54) (actual time=94.260..94.262 rows=4.00 loops=3)
+                    Sort Key: a.album_type
+                    Sort Method: quicksort  Memory: 25kB
+                    Buffers: shared hit=3010 read=13110
+                    Worker 0:  Sort Method: quicksort  Memory: 25kB
+                    Worker 1:  Sort Method: quicksort  Memory: 25kB
+                    ->  Partial HashAggregate  (cost=32104.91..32104.95 rows=4 width=54) (actual time=94.246..94.247 rows=4.00 loops=3)
+                          Group Key: a.album_type
+                          Batches: 1  Memory Usage: 32kB
+                          Buffers: shared hit=2994 read=13110
+                          Worker 0:  Batches: 1  Memory Usage: 32kB
+                          Worker 1:  Batches: 1  Memory Usage: 32kB
+                          ->  Parallel Hash Join  (cost=5888.46..26436.66 rows=566825 width=11) (actual time=8.584..62.912 rows=453460.33 loops=3)
+                                Hash Cond: (t.album_id = a.album_id)
+                                Buffers: shared hit=2994 read=13110
+                                ->  Parallel Seq Scan on tracks t  (cost=0.00..19060.25 rows=566825 width=9) (actual time=0.044..11.636 rows=453460.33 loops=3)
+                                      Buffers: shared hit=282 read=13110
+                                ->  Parallel Hash  (cost=4123.76..4123.76 rows=141176 width=10) (actual time=8.467..8.468 rows=80000.00 loops=3)
+                                      Buckets: 262144  Batches: 1  Memory Usage: 12960kB
+                                      Buffers: shared hit=2712
+                                      ->  Parallel Seq Scan on albums a  (cost=0.00..4123.76 rows=141176 width=10) (actual time=0.003..3.640 rows=80000.00 loops=3)
+                                            Buffers: shared hit=2712
+Planning:
+  Buffers: shared hit=430
+Planning Time: 0.615 ms
+Execution Time: 96.870 ms
+=== R24 run 3 ===
+Sort  (cost=33106.43..33106.44 rows=4 width=78) (actual time=115.298..116.248 rows=4.00 loops=1)
+  Sort Key: (count(*)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=3295 read=12828
+  ->  Finalize GroupAggregate  (cost=33105.01..33106.39 rows=4 width=78) (actual time=115.289..116.243 rows=4.00 loops=1)
+        Group Key: a.album_type
+        Buffers: shared hit=3292 read=12828
+        ->  Gather Merge  (cost=33105.01..33106.17 rows=10 width=54) (actual time=115.280..116.232 rows=12.00 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              Buffers: shared hit=3292 read=12828
+              ->  Sort  (cost=32104.99..32105.00 rows=4 width=54) (actual time=113.385..113.386 rows=4.00 loops=3)
+                    Sort Key: a.album_type
+                    Sort Method: quicksort  Memory: 25kB
+                    Buffers: shared hit=3292 read=12828
+                    Worker 0:  Sort Method: quicksort  Memory: 25kB
+                    Worker 1:  Sort Method: quicksort  Memory: 25kB
+                    ->  Partial HashAggregate  (cost=32104.91..32104.95 rows=4 width=54) (actual time=113.368..113.369 rows=4.00 loops=3)
+                          Group Key: a.album_type
+                          Batches: 1  Memory Usage: 32kB
+                          Buffers: shared hit=3276 read=12828
+                          Worker 0:  Batches: 1  Memory Usage: 32kB
+                          Worker 1:  Batches: 1  Memory Usage: 32kB
+                          ->  Parallel Hash Join  (cost=5888.46..26436.66 rows=566825 width=11) (actual time=9.554..77.356 rows=453460.33 loops=3)
+                                Hash Cond: (t.album_id = a.album_id)
+                                Buffers: shared hit=3276 read=12828
+                                ->  Parallel Seq Scan on tracks t  (cost=0.00..19060.25 rows=566825 width=9) (actual time=0.074..15.240 rows=453460.33 loops=3)
+                                      Buffers: shared hit=564 read=12828
+                                ->  Parallel Hash  (cost=4123.76..4123.76 rows=141176 width=10) (actual time=9.399..9.400 rows=80000.00 loops=3)
+                                      Buckets: 262144  Batches: 1  Memory Usage: 12992kB
+                                      Buffers: shared hit=2712
+                                      ->  Parallel Seq Scan on albums a  (cost=0.00..4123.76 rows=141176 width=10) (actual time=0.003..3.914 rows=80000.00 loops=3)
+                                            Buffers: shared hit=2712
+Planning:
+  Buffers: shared hit=430
+Planning Time: 0.671 ms
+Execution Time: 116.296 ms

@@ -1,0 +1,50 @@
+BEGIN
+CREATE TABLE
+DO
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+COMMIT
+INSERT 0 5000000
+ANALYZE
+SET
+ children
+----------
+       20
+(1 row)
+
+ default_rows
+--------------
+            0
+(1 row)
+
+ june_partition_rows
+---------------------
+              274725
+(1 row)
+
+ original_groups | partitioned_groups | original_only | partitioned_only
+-----------------+--------------------+---------------+------------------
+             180 |                180 |             0 |                0
+(1 row)
+
+                                                                               QUERY PLAN
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=37128.83..43310.15 rows=274725 width=18) (actual time=65.793..82.571 rows=180.00 loops=1)
+   Group Key: ((streams_partitioned.started_at)::date), streams_partitioned.platform
+   Buffers: shared hit=2809, temp read=690 written=693
+   ->  Sort  (cost=37128.83..37815.65 rows=274725 width=10) (actual time=65.583..73.627 rows=274725.00 loops=1)
+         Sort Key: ((streams_partitioned.started_at)::date), streams_partitioned.platform
+         Sort Method: external merge  Disk: 5520kB
+         Buffers: shared hit=2809, temp read=690 written=693
+         ->  Seq Scan on streams_2026_06 streams_partitioned  (cost=0.00..7613.69 rows=274725 width=10) (actual time=0.003..23.443 rows=274725.00 loops=1)
+               Filter: ((started_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone) AND (started_at < '2026-07-01 00:00:00+05:30'::timestamp with time zone))
+               Buffers: shared hit=2806
+ Planning:
+   Buffers: shared hit=8
+ Planning Time: 0.105 ms
+ Execution Time: 84.111 ms
+(14 rows)

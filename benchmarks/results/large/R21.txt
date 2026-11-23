@@ -1,0 +1,42 @@
+=== R21 run 1 ===
+Nested Loop  (cost=0.85..16.88 rows=1 width=45) (actual time=0.021..0.021 rows=0.00 loops=1)
+  Buffers: shared read=3
+  ->  Index Scan using tracks_isrc_key on tracks t  (cost=0.43..8.45 rows=1 width=23) (actual time=0.021..0.021 rows=0.00 loops=1)
+        Index Cond: (isrc = 'INASA1301389'::bpchar)
+        Index Searches: 1
+        Buffers: shared read=3
+  ->  Index Scan using idx_albums_id_type on albums a  (cost=0.42..8.44 rows=1 width=30) (never executed)
+        Index Cond: (album_id = t.album_id)
+        Index Searches: 0
+Planning:
+  Buffers: shared hit=389 read=28
+Planning Time: 2.057 ms
+Execution Time: 0.041 ms
+=== R21 run 2 ===
+Nested Loop  (cost=0.85..16.88 rows=1 width=45) (actual time=0.014..0.015 rows=0.00 loops=1)
+  Buffers: shared hit=3
+  ->  Index Scan using tracks_isrc_key on tracks t  (cost=0.43..8.45 rows=1 width=23) (actual time=0.014..0.014 rows=0.00 loops=1)
+        Index Cond: (isrc = 'INASA1301389'::bpchar)
+        Index Searches: 1
+        Buffers: shared hit=3
+  ->  Index Scan using idx_albums_id_type on albums a  (cost=0.42..8.44 rows=1 width=30) (never executed)
+        Index Cond: (album_id = t.album_id)
+        Index Searches: 0
+Planning:
+  Buffers: shared hit=417
+Planning Time: 0.586 ms
+Execution Time: 0.033 ms
+=== R21 run 3 ===
+Nested Loop  (cost=0.85..16.88 rows=1 width=45) (actual time=0.016..0.016 rows=0.00 loops=1)
+  Buffers: shared hit=3
+  ->  Index Scan using tracks_isrc_key on tracks t  (cost=0.43..8.45 rows=1 width=23) (actual time=0.016..0.016 rows=0.00 loops=1)
+        Index Cond: (isrc = 'INASA1301389'::bpchar)
+        Index Searches: 1
+        Buffers: shared hit=3
+  ->  Index Scan using idx_albums_id_type on albums a  (cost=0.42..8.44 rows=1 width=30) (never executed)
+        Index Cond: (album_id = t.album_id)
+        Index Searches: 0
+Planning:
+  Buffers: shared hit=417
+Planning Time: 0.620 ms
+Execution Time: 0.037 ms

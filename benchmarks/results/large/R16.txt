@@ -1,0 +1,105 @@
+=== R16 run 1 ===
+Sort  (cost=87553.03..87655.85 rows=41127 width=12) (actual time=121.999..123.119 rows=53573.00 loops=1)
+  Sort Key: (count(DISTINCT s.user_id)) DESC
+  Sort Method: quicksort  Memory: 3211kB
+  Buffers: shared hit=2240 read=8225, temp read=648 written=651
+  ->  GroupAggregate  (cost=44978.44..84401.10 rows=41127 width=12) (actual time=85.973..119.525 rows=53573.00 loops=1)
+        Group Key: ta.artist_id
+        Buffers: shared hit=2237 read=8225, temp read=648 written=651
+        ->  Gather Merge  (cost=44978.44..82383.98 rows=321170 width=8) (actual time=85.908..107.779 rows=293125.00 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              Buffers: shared hit=2237 read=8225, temp read=648 written=651
+              ->  Sort  (cost=43978.42..44312.97 rows=133821 width=8) (actual time=83.785..87.163 rows=97708.33 loops=3)
+                    Sort Key: ta.artist_id, s.user_id
+                    Sort Method: external merge  Disk: 1728kB
+                    Buffers: shared hit=2237 read=8225, temp read=648 written=651
+                    Worker 0:  Sort Method: external merge  Disk: 1744kB
+                    Worker 1:  Sort Method: external merge  Disk: 1712kB
+                    ->  Parallel Hash Join  (cost=11870.51..30753.10 rows=133821 width=8) (actual time=9.144..68.422 rows=97708.33 loops=3)
+                          Hash Cond: (ta.track_id = s.track_id)
+                          Buffers: shared hit=2223 read=8225
+                          ->  Parallel Seq Scan on track_artists ta  (cost=0.00..15086.00 rows=647800 width=8) (actual time=0.062..13.085 rows=518240.00 loops=3)
+                                Buffers: shared hit=384 read=8224
+                          ->  Parallel Hash  (cost=10521.58..10521.58 rows=107914 width=8) (actual time=9.003..9.003 rows=85470.00 loops=3)
+                                Buckets: 262144  Batches: 1  Memory Usage: 12128kB
+                                Buffers: shared hit=1839 read=1
+                                ->  Parallel Index Only Scan using idx_streams_started_at on streams s  (cost=0.43..10521.58 rows=107914 width=8) (actual time=0.026..4.735 rows=85470.00 loops=3)
+                                      Index Cond: (started_at >= '2026-06-03 00:00:00+05:30'::timestamp with time zone)
+                                      Heap Fetches: 67
+                                      Index Searches: 1
+                                      Buffers: shared hit=1839 read=1
+Planning:
+  Buffers: shared hit=318
+Planning Time: 0.543 ms
+Execution Time: 124.406 ms
+=== R16 run 2 ===
+Sort  (cost=87553.03..87655.85 rows=41127 width=12) (actual time=117.930..119.236 rows=53573.00 loops=1)
+  Sort Key: (count(DISTINCT s.user_id)) DESC
+  Sort Method: quicksort  Memory: 3211kB
+  Buffers: shared hit=2523 read=7942, temp read=648 written=651
+  ->  GroupAggregate  (cost=44978.44..84401.10 rows=41127 width=12) (actual time=83.200..115.355 rows=53573.00 loops=1)
+        Group Key: ta.artist_id
+        Buffers: shared hit=2520 read=7942, temp read=648 written=651
+        ->  Gather Merge  (cost=44978.44..82383.98 rows=321170 width=8) (actual time=83.139..103.650 rows=293125.00 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              Buffers: shared hit=2520 read=7942, temp read=648 written=651
+              ->  Sort  (cost=43978.42..44312.97 rows=133821 width=8) (actual time=81.648..84.993 rows=97708.33 loops=3)
+                    Sort Key: ta.artist_id, s.user_id
+                    Sort Method: external merge  Disk: 1712kB
+                    Buffers: shared hit=2520 read=7942, temp read=648 written=651
+                    Worker 0:  Sort Method: external merge  Disk: 1728kB
+                    Worker 1:  Sort Method: external merge  Disk: 1744kB
+                    ->  Parallel Hash Join  (cost=11870.51..30753.10 rows=133821 width=8) (actual time=10.505..66.406 rows=97708.33 loops=3)
+                          Hash Cond: (ta.track_id = s.track_id)
+                          Buffers: shared hit=2506 read=7942
+                          ->  Parallel Seq Scan on track_artists ta  (cost=0.00..15086.00 rows=647800 width=8) (actual time=0.064..12.822 rows=518240.00 loops=3)
+                                Buffers: shared hit=666 read=7942
+                          ->  Parallel Hash  (cost=10521.58..10521.58 rows=107914 width=8) (actual time=10.356..10.356 rows=85470.00 loops=3)
+                                Buckets: 262144  Batches: 1  Memory Usage: 12096kB
+                                Buffers: shared hit=1840
+                                ->  Parallel Index Only Scan using idx_streams_started_at on streams s  (cost=0.43..10521.58 rows=107914 width=8) (actual time=0.021..5.506 rows=85470.00 loops=3)
+                                      Index Cond: (started_at >= '2026-06-03 00:00:00+05:30'::timestamp with time zone)
+                                      Heap Fetches: 67
+                                      Index Searches: 1
+                                      Buffers: shared hit=1840
+Planning:
+  Buffers: shared hit=318
+Planning Time: 0.586 ms
+Execution Time: 120.688 ms
+=== R16 run 3 ===
+Sort  (cost=87553.03..87655.85 rows=41127 width=12) (actual time=114.219..115.362 rows=53573.00 loops=1)
+  Sort Key: (count(DISTINCT s.user_id)) DESC
+  Sort Method: quicksort  Memory: 3211kB
+  Buffers: shared hit=2805 read=7660, temp read=648 written=651
+  ->  GroupAggregate  (cost=44978.44..84401.10 rows=41127 width=12) (actual time=78.733..111.742 rows=53573.00 loops=1)
+        Group Key: ta.artist_id
+        Buffers: shared hit=2802 read=7660, temp read=648 written=651
+        ->  Gather Merge  (cost=44978.44..82383.98 rows=321170 width=8) (actual time=78.671..99.475 rows=293125.00 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              Buffers: shared hit=2802 read=7660, temp read=648 written=651
+              ->  Sort  (cost=43978.42..44312.97 rows=133821 width=8) (actual time=77.235..80.673 rows=97708.33 loops=3)
+                    Sort Key: ta.artist_id, s.user_id
+                    Sort Method: external merge  Disk: 1744kB
+                    Buffers: shared hit=2802 read=7660, temp read=648 written=651
+                    Worker 0:  Sort Method: external merge  Disk: 1712kB
+                    Worker 1:  Sort Method: external merge  Disk: 1728kB
+                    ->  Parallel Hash Join  (cost=11870.51..30753.10 rows=133821 width=8) (actual time=10.301..63.799 rows=97708.33 loops=3)
+                          Hash Cond: (ta.track_id = s.track_id)
+                          Buffers: shared hit=2788 read=7660
+                          ->  Parallel Seq Scan on track_artists ta  (cost=0.00..15086.00 rows=647800 width=8) (actual time=0.051..12.576 rows=518240.00 loops=3)
+                                Buffers: shared hit=948 read=7660
+                          ->  Parallel Hash  (cost=10521.58..10521.58 rows=107914 width=8) (actual time=10.174..10.174 rows=85470.00 loops=3)
+                                Buckets: 262144  Batches: 1  Memory Usage: 12160kB
+                                Buffers: shared hit=1840
+                                ->  Parallel Index Only Scan using idx_streams_started_at on streams s  (cost=0.43..10521.58 rows=107914 width=8) (actual time=0.020..5.374 rows=85470.00 loops=3)
+                                      Index Cond: (started_at >= '2026-06-03 00:00:00+05:30'::timestamp with time zone)
+                                      Heap Fetches: 67
+                                      Index Searches: 1
+                                      Buffers: shared hit=1840
+Planning:
+  Buffers: shared hit=318
+Planning Time: 0.509 ms
+Execution Time: 116.681 ms

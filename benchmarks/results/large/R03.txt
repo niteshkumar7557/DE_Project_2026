@@ -1,0 +1,81 @@
+=== R03 run 1 ===
+Limit  (cost=18580.38..18582.71 rows=20 width=21) (actual time=36.061..37.186 rows=20.00 loops=1)
+  Buffers: shared hit=280 read=13185 written=1601
+  ->  Gather Merge  (cost=18580.38..39679.10 rows=181157 width=21) (actual time=36.061..37.185 rows=20.00 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=280 read=13185 written=1601
+        ->  Sort  (cost=17580.36..17769.07 rows=75482 width=21) (actual time=34.414..34.414 rows=20.00 loops=3)
+              Sort Key: popularity DESC
+              Sort Method: top-N heapsort  Memory: 27kB
+              Buffers: shared hit=280 read=13185 written=1601
+              Worker 0:  Sort Method: top-N heapsort  Memory: 27kB
+              Worker 1:  Sort Method: top-N heapsort  Memory: 27kB
+              ->  Parallel Bitmap Heap Scan on tracks  (cost=1236.29..15571.81 rows=75482 width=21) (actual time=6.022..30.652 rows=60981.67 loops=3)
+                    Recheck Cond: (title ~~* '%love%'::text)
+                    Heap Blocks: exact=4396
+                    Buffers: shared hit=266 read=13185 written=1601
+                    Worker 0:  Heap Blocks: exact=4474
+                    Worker 1:  Heap Blocks: exact=4459
+                    ->  Bitmap Index Scan on idx_tracks_title_trgm  (cost=0.00..1191.00 rows=181157 width=0) (actual time=6.690..6.690 rows=182945.00 loops=1)
+                          Index Cond: (title ~~* '%love%'::text)
+                          Index Searches: 1
+                          Buffers: shared hit=27 read=55
+Planning:
+  Buffers: shared hit=186 read=3
+Planning Time: 1.434 ms
+Execution Time: 37.228 ms
+=== R03 run 2 ===
+Limit  (cost=18580.38..18582.71 rows=20 width=21) (actual time=32.356..33.513 rows=20.00 loops=1)
+  Buffers: shared hit=10519 read=2946 written=641
+  ->  Gather Merge  (cost=18580.38..39679.10 rows=181157 width=21) (actual time=32.355..33.511 rows=20.00 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=10519 read=2946 written=641
+        ->  Sort  (cost=17580.36..17769.07 rows=75482 width=21) (actual time=30.707..30.708 rows=20.00 loops=3)
+              Sort Key: popularity DESC
+              Sort Method: top-N heapsort  Memory: 27kB
+              Buffers: shared hit=10519 read=2946 written=641
+              Worker 0:  Sort Method: top-N heapsort  Memory: 27kB
+              Worker 1:  Sort Method: top-N heapsort  Memory: 27kB
+              ->  Parallel Bitmap Heap Scan on tracks  (cost=1236.29..15571.81 rows=75482 width=21) (actual time=5.570..27.229 rows=60981.67 loops=3)
+                    Recheck Cond: (title ~~* '%love%'::text)
+                    Heap Blocks: exact=4379
+                    Buffers: shared hit=10505 read=2946 written=641
+                    Worker 0:  Heap Blocks: exact=4528
+                    Worker 1:  Heap Blocks: exact=4422
+                    ->  Bitmap Index Scan on idx_tracks_title_trgm  (cost=0.00..1191.00 rows=181157 width=0) (actual time=6.264..6.264 rows=182945.00 loops=1)
+                          Index Cond: (title ~~* '%love%'::text)
+                          Index Searches: 1
+                          Buffers: shared hit=82
+Planning:
+  Buffers: shared hit=189
+Planning Time: 0.630 ms
+Execution Time: 33.548 ms
+=== R03 run 3 ===
+Limit  (cost=18580.38..18582.71 rows=20 width=21) (actual time=30.745..32.000 rows=20.00 loops=1)
+  Buffers: shared hit=13465
+  ->  Gather Merge  (cost=18580.38..39679.10 rows=181157 width=21) (actual time=30.745..31.998 rows=20.00 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=13465
+        ->  Sort  (cost=17580.36..17769.07 rows=75482 width=21) (actual time=29.279..29.279 rows=20.00 loops=3)
+              Sort Key: popularity DESC
+              Sort Method: top-N heapsort  Memory: 27kB
+              Buffers: shared hit=13465
+              Worker 0:  Sort Method: top-N heapsort  Memory: 27kB
+              Worker 1:  Sort Method: top-N heapsort  Memory: 27kB
+              ->  Parallel Bitmap Heap Scan on tracks  (cost=1236.29..15571.81 rows=75482 width=21) (actual time=6.033..25.886 rows=60981.67 loops=3)
+                    Recheck Cond: (title ~~* '%love%'::text)
+                    Heap Blocks: exact=4521
+                    Buffers: shared hit=13451
+                    Worker 0:  Heap Blocks: exact=4543
+                    Worker 1:  Heap Blocks: exact=4265
+                    ->  Bitmap Index Scan on idx_tracks_title_trgm  (cost=0.00..1191.00 rows=181157 width=0) (actual time=6.473..6.473 rows=182945.00 loops=1)
+                          Index Cond: (title ~~* '%love%'::text)
+                          Index Searches: 1
+                          Buffers: shared hit=82
+Planning:
+  Buffers: shared hit=189
+Planning Time: 0.719 ms
+Execution Time: 32.037 ms

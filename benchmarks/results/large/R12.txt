@@ -1,0 +1,90 @@
+=== R12 run 1 ===
+Limit  (cost=1001.30..2546.46 rows=200 width=24) (actual time=6.594..57.510 rows=200.00 loops=1)
+  Buffers: shared hit=96803 read=2233
+  ->  Nested Loop  (cost=1001.30..1427487.38 rows=184640 width=24) (actual time=6.594..57.501 rows=200.00 loops=1)
+        Buffers: shared hit=96803 read=2233
+        ->  Gather Merge  (cost=1000.88..1166059.34 rows=553920 width=24) (actual time=4.871..5.922 rows=1096.00 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              Buffers: shared hit=94236 read=416
+              ->  Nested Loop  (cost=0.85..1101123.20 rows=230800 width=24) (actual time=0.068..7.555 rows=1140.33 loops=3)
+                    Buffers: shared hit=94236 read=416
+                    ->  Parallel Index Only Scan Backward using idx_streams_started_at on streams s  (cost=0.43..189272.45 rows=2082398 width=24) (actual time=0.020..0.526 rows=10490.33 loops=3)
+                          Heap Fetches: 67
+                          Index Searches: 1
+                          Buffers: shared hit=234
+                    ->  Index Only Scan using idx_tracks_explicit on tracks t  (cost=0.42..0.44 rows=1 width=4) (actual time=0.001..0.001 rows=0.11 loops=31471)
+                          Index Cond: (track_id = s.track_id)
+                          Heap Fetches: 0
+                          Index Searches: 31471
+                          Buffers: shared hit=94002 read=416
+        ->  Index Scan using idx_users_user_country on users u  (cost=0.42..0.46 rows=1 width=8) (actual time=0.047..0.047 rows=0.18 loops=1096)
+              Index Cond: (user_id = s.user_id)
+              Filter: (age(((s.started_at)::date)::timestamp with time zone, (birth_date)::timestamp with time zone) < '18 years'::interval)
+              Rows Removed by Filter: 1
+              Index Searches: 1096
+              Buffers: shared hit=2567 read=1817
+Planning:
+  Buffers: shared hit=605 read=13
+Planning Time: 1.950 ms
+Execution Time: 57.540 ms
+=== R12 run 2 ===
+Limit  (cost=1001.30..2546.46 rows=200 width=24) (actual time=5.124..8.753 rows=200.00 loops=1)
+  Buffers: shared hit=53400
+  ->  Nested Loop  (cost=1001.30..1427487.38 rows=184640 width=24) (actual time=5.124..8.746 rows=200.00 loops=1)
+        Buffers: shared hit=53400
+        ->  Gather Merge  (cost=1000.88..1166059.34 rows=553920 width=24) (actual time=5.014..6.146 rows=1096.00 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              Buffers: shared hit=49016
+              ->  Nested Loop  (cost=0.85..1101123.20 rows=230800 width=24) (actual time=0.040..3.838 rows=577.33 loops=3)
+                    Buffers: shared hit=49016
+                    ->  Parallel Index Only Scan Backward using idx_streams_started_at on streams s  (cost=0.43..189272.45 rows=2082398 width=24) (actual time=0.018..0.256 rows=5431.67 loops=3)
+                          Heap Fetches: 67
+                          Index Searches: 1
+                          Buffers: shared hit=126
+                    ->  Index Only Scan using idx_tracks_explicit on tracks t  (cost=0.42..0.44 rows=1 width=4) (actual time=0.001..0.001 rows=0.11 loops=16295)
+                          Index Cond: (track_id = s.track_id)
+                          Heap Fetches: 0
+                          Index Searches: 16295
+                          Buffers: shared hit=48890
+        ->  Index Scan using idx_users_user_country on users u  (cost=0.42..0.46 rows=1 width=8) (actual time=0.002..0.002 rows=0.18 loops=1096)
+              Index Cond: (user_id = s.user_id)
+              Filter: (age(((s.started_at)::date)::timestamp with time zone, (birth_date)::timestamp with time zone) < '18 years'::interval)
+              Rows Removed by Filter: 1
+              Index Searches: 1096
+              Buffers: shared hit=4384
+Planning:
+  Buffers: shared hit=618
+Planning Time: 0.810 ms
+Execution Time: 8.789 ms
+=== R12 run 3 ===
+Limit  (cost=1001.30..2546.46 rows=200 width=24) (actual time=4.421..8.053 rows=200.00 loops=1)
+  Buffers: shared hit=52853
+  ->  Nested Loop  (cost=1001.30..1427487.38 rows=184640 width=24) (actual time=4.420..8.045 rows=200.00 loops=1)
+        Buffers: shared hit=52853
+        ->  Gather Merge  (cost=1000.88..1166059.34 rows=553920 width=24) (actual time=4.303..5.660 rows=1096.00 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              Buffers: shared hit=48469
+              ->  Nested Loop  (cost=0.85..1101123.20 rows=230800 width=24) (actual time=0.047..3.737 rows=570.00 loops=3)
+                    Buffers: shared hit=48469
+                    ->  Parallel Index Only Scan Backward using idx_streams_started_at on streams s  (cost=0.43..189272.45 rows=2082398 width=24) (actual time=0.018..0.237 rows=5371.00 loops=3)
+                          Heap Fetches: 67
+                          Index Searches: 1
+                          Buffers: shared hit=125
+                    ->  Index Only Scan using idx_tracks_explicit on tracks t  (cost=0.42..0.44 rows=1 width=4) (actual time=0.001..0.001 rows=0.11 loops=16113)
+                          Index Cond: (track_id = s.track_id)
+                          Heap Fetches: 0
+                          Index Searches: 16113
+                          Buffers: shared hit=48344
+        ->  Index Scan using idx_users_user_country on users u  (cost=0.42..0.46 rows=1 width=8) (actual time=0.002..0.002 rows=0.18 loops=1096)
+              Index Cond: (user_id = s.user_id)
+              Filter: (age(((s.started_at)::date)::timestamp with time zone, (birth_date)::timestamp with time zone) < '18 years'::interval)
+              Rows Removed by Filter: 1
+              Index Searches: 1096
+              Buffers: shared hit=4384
+Planning:
+  Buffers: shared hit=618
+Planning Time: 0.848 ms
+Execution Time: 8.081 ms

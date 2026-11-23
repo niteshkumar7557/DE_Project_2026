@@ -1,0 +1,90 @@
+=== R17 run 1 ===
+Sort  (cost=33461.01..33563.82 rows=41122 width=12) (actual time=81.641..81.648 rows=324.00 loops=1)
+  Sort Key: (count(*)) DESC
+  Sort Method: quicksort  Memory: 35kB
+  Buffers: shared hit=1972 read=732, temp read=793 written=793
+  ->  HashAggregate  (cost=28767.43..30309.50 rows=41122 width=12) (actual time=78.816..81.620 rows=324.00 loops=1)
+        Group Key: s.user_id
+        Filter: (count(*) >= 4)
+        Batches: 1  Memory Usage: 5913kB
+        Rows Removed by Filter: 97816
+        Buffers: shared hit=1969 read=732, temp read=793 written=793
+        ->  Hash Join  (cost=11363.45..28150.60 rows=123366 width=4) (actual time=23.122..67.897 rows=122138.00 loops=1)
+              Hash Cond: (s.user_id = u.user_id)
+              Buffers: shared hit=1969 read=732, temp read=793 written=793
+              ->  Index Only Scan using idx_streams_started_at on streams s  (cost=0.43..12852.05 rows=276771 width=4) (actual time=0.005..12.429 rows=274725.00 loops=1)
+                    Index Cond: (started_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone)
+                    Heap Fetches: 67
+                    Index Searches: 1
+                    Buffers: shared hit=1968
+              ->  Hash  (cost=6975.02..6975.02 rows=267440 width=4) (actual time=23.015..23.015 rows=266994.00 loops=1)
+                    Buckets: 262144  Batches: 2  Memory Usage: 6746kB
+                    Buffers: shared hit=1 read=732, temp written=390
+                    ->  Index Only Scan using idx_users_free on users u  (cost=0.42..6975.02 rows=267440 width=4) (actual time=0.287..10.608 rows=266994.00 loops=1)
+                          Heap Fetches: 0
+                          Index Searches: 1
+                          Buffers: shared hit=1 read=732
+Planning:
+  Buffers: shared hit=367 read=1
+Planning Time: 0.696 ms
+Execution Time: 81.809 ms
+=== R17 run 2 ===
+Sort  (cost=33461.01..33563.82 rows=41122 width=12) (actual time=82.564..82.571 rows=324.00 loops=1)
+  Sort Key: (count(*)) DESC
+  Sort Method: quicksort  Memory: 35kB
+  Buffers: shared hit=2704, temp read=793 written=793
+  ->  HashAggregate  (cost=28767.43..30309.50 rows=41122 width=12) (actual time=79.708..82.543 rows=324.00 loops=1)
+        Group Key: s.user_id
+        Filter: (count(*) >= 4)
+        Batches: 1  Memory Usage: 5913kB
+        Rows Removed by Filter: 97816
+        Buffers: shared hit=2701, temp read=793 written=793
+        ->  Hash Join  (cost=11363.45..28150.60 rows=123366 width=4) (actual time=23.814..68.808 rows=122138.00 loops=1)
+              Hash Cond: (s.user_id = u.user_id)
+              Buffers: shared hit=2701, temp read=793 written=793
+              ->  Index Only Scan using idx_streams_started_at on streams s  (cost=0.43..12852.05 rows=276771 width=4) (actual time=0.005..12.445 rows=274725.00 loops=1)
+                    Index Cond: (started_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone)
+                    Heap Fetches: 67
+                    Index Searches: 1
+                    Buffers: shared hit=1968
+              ->  Hash  (cost=6975.02..6975.02 rows=267440 width=4) (actual time=23.702..23.702 rows=266994.00 loops=1)
+                    Buckets: 262144  Batches: 2  Memory Usage: 6746kB
+                    Buffers: shared hit=733, temp written=390
+                    ->  Index Only Scan using idx_users_free on users u  (cost=0.42..6975.02 rows=267440 width=4) (actual time=0.009..8.090 rows=266994.00 loops=1)
+                          Heap Fetches: 0
+                          Index Searches: 1
+                          Buffers: shared hit=733
+Planning:
+  Buffers: shared hit=368
+Planning Time: 0.527 ms
+Execution Time: 82.740 ms
+=== R17 run 3 ===
+Sort  (cost=33461.01..33563.82 rows=41122 width=12) (actual time=79.693..79.701 rows=324.00 loops=1)
+  Sort Key: (count(*)) DESC
+  Sort Method: quicksort  Memory: 35kB
+  Buffers: shared hit=2704, temp read=793 written=793
+  ->  HashAggregate  (cost=28767.43..30309.50 rows=41122 width=12) (actual time=76.880..79.674 rows=324.00 loops=1)
+        Group Key: s.user_id
+        Filter: (count(*) >= 4)
+        Batches: 1  Memory Usage: 5913kB
+        Rows Removed by Filter: 97816
+        Buffers: shared hit=2701, temp read=793 written=793
+        ->  Hash Join  (cost=11363.45..28150.60 rows=123366 width=4) (actual time=20.462..65.976 rows=122138.00 loops=1)
+              Hash Cond: (s.user_id = u.user_id)
+              Buffers: shared hit=2701, temp read=793 written=793
+              ->  Index Only Scan using idx_streams_started_at on streams s  (cost=0.43..12852.05 rows=276771 width=4) (actual time=0.005..12.778 rows=274725.00 loops=1)
+                    Index Cond: (started_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone)
+                    Heap Fetches: 67
+                    Index Searches: 1
+                    Buffers: shared hit=1968
+              ->  Hash  (cost=6975.02..6975.02 rows=267440 width=4) (actual time=20.352..20.352 rows=266994.00 loops=1)
+                    Buckets: 262144  Batches: 2  Memory Usage: 6746kB
+                    Buffers: shared hit=733, temp written=390
+                    ->  Index Only Scan using idx_users_free on users u  (cost=0.42..6975.02 rows=267440 width=4) (actual time=0.008..7.947 rows=266994.00 loops=1)
+                          Heap Fetches: 0
+                          Index Searches: 1
+                          Buffers: shared hit=733
+Planning:
+  Buffers: shared hit=368
+Planning Time: 0.682 ms
+Execution Time: 79.858 ms
